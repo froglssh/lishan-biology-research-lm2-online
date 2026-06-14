@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>麗山高中生物專題研究 | 生物科林獻升老師製作</title>
+  <meta name="description" content="麗山高中生物專題研究簡報網頁版，完整收錄 PDF 中所有投影片文字與圖片。">
+  <style>
+    :root {
+      --bg: #f6f3ea;
+      --paper: #fffdf7;
+      --ink: #16211d;
+      --muted: #637069;
+      --green: #25584b;
+      --green-2: #2f7763;
+      --amber: #ef8d31;
+      --gold: #f2b84a;
+      --line: rgba(22, 33, 29, .14);
+      --shadow: 0 22px 54px rgba(24, 38, 33, .16);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(37, 88, 75, .08), rgba(246, 243, 234, 0) 420px),
+        var(--bg);
+      letter-spacing: 0;
+    }
+
+    a { color: inherit; }
+    .site-shell { min-height: 100vh; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(37, 88, 75, .96), rgba(19, 43, 39, .98) 58%, rgba(74, 55, 34, .98)),
+        var(--green);
+      color: #fffaf0;
+      border-bottom: 1px solid rgba(255,255,255,.18);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--amber), var(--gold), #69a28c, var(--green-2));
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 44px 0 42px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .logo-mark {
+      width: clamp(82px, 10vw, 132px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 8px;
+      box-shadow: 0 18px 42px rgba(0,0,0,.24);
+      overflow: hidden;
+    }
+
+    .logo-mark img { width: 88%; height: 88%; object-fit: contain; }
+
+    .kicker {
+      margin: 0 0 10px;
+      font-size: .92rem;
+      color: #ffdba7;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      line-height: 1.03;
+      letter-spacing: 0;
+      max-width: 980px;
+    }
+
+    .author {
+      margin: 16px 0 0;
+      font-size: clamp(1rem, 2.1vw, 1.32rem);
+      color: rgba(255,250,240,.92);
+      font-weight: 650;
+    }
+
+    .biology-link {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.22);
+      color: #fffaf0;
+      text-decoration: none;
+      line-height: 1.5;
+    }
+
+    .biology-link strong { color: #ffe4b8; }
+    .biology-link span { overflow-wrap: anywhere; }
+
+    .summary-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,253,247,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .summary-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .summary-title small { color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+    .action-btn:hover { border-color: rgba(239,141,49,.65); color: var(--green); }
+    .action-btn.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fffaf0;
+    }
+    .action-btn.primary:hover {
+      background: #173b34;
+      color: #fffaf0;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 34px auto 80px;
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 88px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,253,247,.86);
+      box-shadow: 0 12px 30px rgba(24,38,33,.08);
+      padding: 14px;
+    }
+
+    .toc h2 {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      max-height: calc(100vh - 150px);
+      overflow: auto;
+      padding-right: 2px;
+    }
+
+    .toc-link {
+      text-decoration: none;
+      min-width: 0;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1px solid rgba(37,88,75,.16);
+      color: var(--green);
+      background: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+    .toc-link:hover { background: #f9ead6; border-color: rgba(239,141,49,.65); }
+
+    .slides { display: grid; gap: 28px; }
+    .slide-card {
+      scroll-margin-top: 86px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .slide-meta {
+      min-height: 46px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 800;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #fffdf7, #f7efe0);
+    }
+
+    .slide-open {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #111;
+      cursor: zoom-in;
+    }
+
+    .slide-open img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 22px;
+      background: rgba(7, 17, 14, .88);
+    }
+    .lightbox.is-open { display: grid; }
+    .lightbox img {
+      max-width: min(96vw, 1440px);
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 28px 78px rgba(0,0,0,.48);
+      background: #fff;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-caption {
+      position: fixed;
+      left: 22px;
+      bottom: 18px;
+      color: #fff;
+      font-weight: 800;
+      background: rgba(0,0,0,.3);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+
+    body.is-presenting { overflow: hidden; }
+    .presentation {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      grid-template-rows: 1fr auto;
+      background: #07110e;
+      color: #fff;
+    }
+    .presentation.is-open { display: grid; }
+    .presentation-stage {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px 18px 92px;
+    }
+    .presentation-stage img {
+      max-width: 100%;
+      max-height: calc(100vh - 118px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.42);
+    }
+    .presentation-controls {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: min(720px, calc(100% - 28px));
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px;
+      background: rgba(8, 20, 17, .84);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 54px rgba(0,0,0,.35);
+    }
+    .presentation-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,.26);
+      border-radius: 8px;
+      background: rgba(255,255,255,.12);
+      color: #fffaf0;
+      font: inherit;
+      font-weight: 850;
+      padding: 11px 14px;
+      cursor: pointer;
+    }
+    .presentation-btn:hover:not(:disabled) {
+      background: rgba(239,141,49,.92);
+      border-color: rgba(239,141,49,.92);
+      color: #111;
+    }
+    .presentation-btn:disabled {
+      opacity: .42;
+      cursor: not-allowed;
+    }
+    .presentation-status {
+      text-align: center;
+      font-weight: 850;
+      color: #ffe2b5;
+    }
+    .presentation-close {
+      min-width: 46px;
+      padding-inline: 12px;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    footer {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto 42px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; padding-top: 30px; }
+      .logo-mark { width: 88px; }
+      .summary-inner { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+      .actions { justify-content: flex-start; }
+      main { grid-template-columns: 1fr; margin-top: 20px; }
+      .toc { position: static; }
+      .toc-grid { grid-template-columns: repeat(8, 1fr); max-height: none; overflow: visible; }
+    }
+
+    @media (max-width: 520px) {
+      .hero-inner { width: min(100% - 28px, 1180px); }
+      .biology-link { display: flex; align-items: flex-start; }
+      .toc-grid { grid-template-columns: repeat(5, 1fr); }
+      main, .summary-inner, footer { width: min(100% - 24px, 1180px); }
+      .slide-meta { padding: 0 12px; }
+      .presentation-stage { padding: 12px 10px 104px; }
+      .presentation-controls {
+        grid-template-columns: 1fr 1fr auto;
+        gap: 8px;
+      }
+      .presentation-status {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+      .presentation-btn { padding: 10px 11px; }
+    }
+
+    @media print {
+      .summary-bar, .toc, .actions, .lightbox, .presentation { display: none !important; }
+      body { background: #fff; }
+      .hero { color: #111; background: #fff; }
+      main { display: block; width: 100%; margin: 0; }
+      .slide-card { box-shadow: none; break-inside: avoid; margin: 0 0 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="logo-mark"><img src="assets/images/lishan-logo.jpg" alt="麗山高中校徽"></div>
+        <div>
+          <p class="kicker">麗山高中生物科專題研究課程</p>
+          <h1>麗山高中生物專題研究</h1>
+          <p class="author">生物科林獻升老師製作</p>
+          <a class="biology-link" href="https://sites.google.com/lssh.tp.edu.tw/biology/%E9%A6%96%E9%A0%81" target="_blank" rel="noopener">
+            <strong>延伸閱讀</strong>
+            <span>若要了解更詳細的麗山生物科資訊，可以點選麗山生物科網頁查看</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="summary-bar">
+      <div class="summary-inner">
+        <div class="summary-title"><span>完整簡報網頁版</span><small>57 張投影片</small></div>
+        <div class="actions">
+          <button class="action-btn primary" type="button" id="startPresentation">全螢幕播放</button>
+          <button class="action-btn" type="button" id="expandAll">放大目前投影片</button>
+          <button class="action-btn" type="button" onclick="window.print()">列印 / 另存 PDF</button>
+          <a class="action-btn" href="https://sites.google.com/lssh.tp.edu.tw/biology/%E9%A6%96%E9%A0%81" target="_blank" rel="noopener">麗山生物科網頁</a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <aside class="toc" aria-label="投影片導覽">
+        <h2>投影片導覽</h2>
+        <nav class="toc-grid">
+          <a class="toc-link" href="#slide-01" aria-label="前往第 1 張投影片"><span>01</span></a>
+<a class="toc-link" href="#slide-02" aria-label="前往第 2 張投影片"><span>02</span></a>
+<a class="toc-link" href="#slide-03" aria-label="前往第 3 張投影片"><span>03</span></a>
+<a class="toc-link" href="#slide-04" aria-label="前往第 4 張投影片"><span>04</span></a>
+<a class="toc-link" href="#slide-05" aria-label="前往第 5 張投影片"><span>05</span></a>
+<a class="toc-link" href="#slide-06" aria-label="前往第 6 張投影片"><span>06</span></a>
+<a class="toc-link" href="#slide-07" aria-label="前往第 7 張投影片"><span>07</span></a>
+<a class="toc-link" href="#slide-08" aria-label="前往第 8 張投影片"><span>08</span></a>
+<a class="toc-link" href="#slide-09" aria-label="前往第 9 張投影片"><span>09</span></a>
+<a class="toc-link" href="#slide-10" aria-label="前往第 10 張投影片"><span>10</span></a>
+<a class="toc-link" href="#slide-11" aria-label="前往第 11 張投影片"><span>11</span></a>
+<a class="toc-link" href="#slide-12" aria-label="前往第 12 張投影片"><span>12</span></a>
+<a class="toc-link" href="#slide-13" aria-label="前往第 13 張投影片"><span>13</span></a>
+<a class="toc-link" href="#slide-14" aria-label="前往第 14 張投影片"><span>14</span></a>
+<a class="toc-link" href="#slide-15" aria-label="前往第 15 張投影片"><span>15</span></a>
+<a class="toc-link" href="#slide-16" aria-label="前往第 16 張投影片"><span>16</span></a>
+<a class="toc-link" href="#slide-17" aria-label="前往第 17 張投影片"><span>17</span></a>
+<a class="toc-link" href="#slide-18" aria-label="前往第 18 張投影片"><span>18</span></a>
+<a class="toc-link" href="#slide-19" aria-label="前往第 19 張投影片"><span>19</span></a>
+<a class="toc-link" href="#slide-20" aria-label="前往第 20 張投影片"><span>20</span></a>
+<a class="toc-link" href="#slide-21" aria-label="前往第 21 張投影片"><span>21</span></a>
+<a class="toc-link" href="#slide-22" aria-label="前往第 22 張投影片"><span>22</span></a>
+<a class="toc-link" href="#slide-23" aria-label="前往第 23 張投影片"><span>23</span></a>
+<a class="toc-link" href="#slide-24" aria-label="前往第 24 張投影片"><span>24</span></a>
+<a class="toc-link" href="#slide-25" aria-label="前往第 25 張投影片"><span>25</span></a>
+<a class="toc-link" href="#slide-26" aria-label="前往第 26 張投影片"><span>26</span></a>
+<a class="toc-link" href="#slide-27" aria-label="前往第 27 張投影片"><span>27</span></a>
+<a class="toc-link" href="#slide-28" aria-label="前往第 28 張投影片"><span>28</span></a>
+<a class="toc-link" href="#slide-29" aria-label="前往第 29 張投影片"><span>29</span></a>
+<a class="toc-link" href="#slide-30" aria-label="前往第 30 張投影片"><span>30</span></a>
+<a class="toc-link" href="#slide-31" aria-label="前往第 31 張投影片"><span>31</span></a>
+<a class="toc-link" href="#slide-32" aria-label="前往第 32 張投影片"><span>32</span></a>
+<a class="toc-link" href="#slide-33" aria-label="前往第 33 張投影片"><span>33</span></a>
+<a class="toc-link" href="#slide-34" aria-label="前往第 34 張投影片"><span>34</span></a>
+<a class="toc-link" href="#slide-35" aria-label="前往第 35 張投影片"><span>35</span></a>
+<a class="toc-link" href="#slide-36" aria-label="前往第 36 張投影片"><span>36</span></a>
+<a class="toc-link" href="#slide-37" aria-label="前往第 37 張投影片"><span>37</span></a>
+<a class="toc-link" href="#slide-38" aria-label="前往第 38 張投影片"><span>38</span></a>
+<a class="toc-link" href="#slide-39" aria-label="前往第 39 張投影片"><span>39</span></a>
+<a class="toc-link" href="#slide-40" aria-label="前往第 40 張投影片"><span>40</span></a>
+<a class="toc-link" href="#slide-41" aria-label="前往第 41 張投影片"><span>41</span></a>
+<a class="toc-link" href="#slide-42" aria-label="前往第 42 張投影片"><span>42</span></a>
+<a class="toc-link" href="#slide-43" aria-label="前往第 43 張投影片"><span>43</span></a>
+<a class="toc-link" href="#slide-44" aria-label="前往第 44 張投影片"><span>44</span></a>
+<a class="toc-link" href="#slide-45" aria-label="前往第 45 張投影片"><span>45</span></a>
+<a class="toc-link" href="#slide-46" aria-label="前往第 46 張投影片"><span>46</span></a>
+<a class="toc-link" href="#slide-47" aria-label="前往第 47 張投影片"><span>47</span></a>
+<a class="toc-link" href="#slide-48" aria-label="前往第 48 張投影片"><span>48</span></a>
+<a class="toc-link" href="#slide-49" aria-label="前往第 49 張投影片"><span>49</span></a>
+<a class="toc-link" href="#slide-50" aria-label="前往第 50 張投影片"><span>50</span></a>
+<a class="toc-link" href="#slide-51" aria-label="前往第 51 張投影片"><span>51</span></a>
+<a class="toc-link" href="#slide-52" aria-label="前往第 52 張投影片"><span>52</span></a>
+<a class="toc-link" href="#slide-53" aria-label="前往第 53 張投影片"><span>53</span></a>
+<a class="toc-link" href="#slide-54" aria-label="前往第 54 張投影片"><span>54</span></a>
+<a class="toc-link" href="#slide-55" aria-label="前往第 55 張投影片"><span>55</span></a>
+<a class="toc-link" href="#slide-56" aria-label="前往第 56 張投影片"><span>56</span></a>
+<a class="toc-link" href="#slide-57" aria-label="前往第 57 張投影片"><span>57</span></a>
+        </nav>
+      </aside>
+
+      <div class="slides">
+        <section class="slide-card" id="slide-01" data-slide="1">
+      <div class="slide-meta"><span>Slide 01</span><span>1 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-01.jpg" data-label="第 1 張投影片" aria-label="放大第 1 張投影片">
+        <img src="assets/slides/slide-01.jpg" alt="麗山高中生物專題研究簡報第 1 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-02" data-slide="2">
+      <div class="slide-meta"><span>Slide 02</span><span>2 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-02.jpg" data-label="第 2 張投影片" aria-label="放大第 2 張投影片">
+        <img src="assets/slides/slide-02.jpg" alt="麗山高中生物專題研究簡報第 2 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-03" data-slide="3">
+      <div class="slide-meta"><span>Slide 03</span><span>3 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-03.jpg" data-label="第 3 張投影片" aria-label="放大第 3 張投影片">
+        <img src="assets/slides/slide-03.jpg" alt="麗山高中生物專題研究簡報第 3 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-04" data-slide="4">
+      <div class="slide-meta"><span>Slide 04</span><span>4 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-04.jpg" data-label="第 4 張投影片" aria-label="放大第 4 張投影片">
+        <img src="assets/slides/slide-04.jpg" alt="麗山高中生物專題研究簡報第 4 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-05" data-slide="5">
+      <div class="slide-meta"><span>Slide 05</span><span>5 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-05.jpg" data-label="第 5 張投影片" aria-label="放大第 5 張投影片">
+        <img src="assets/slides/slide-05.jpg" alt="麗山高中生物專題研究簡報第 5 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-06" data-slide="6">
+      <div class="slide-meta"><span>Slide 06</span><span>6 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-06.jpg" data-label="第 6 張投影片" aria-label="放大第 6 張投影片">
+        <img src="assets/slides/slide-06.jpg" alt="麗山高中生物專題研究簡報第 6 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-07" data-slide="7">
+      <div class="slide-meta"><span>Slide 07</span><span>7 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-07.jpg" data-label="第 7 張投影片" aria-label="放大第 7 張投影片">
+        <img src="assets/slides/slide-07.jpg" alt="麗山高中生物專題研究簡報第 7 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-08" data-slide="8">
+      <div class="slide-meta"><span>Slide 08</span><span>8 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-08.jpg" data-label="第 8 張投影片" aria-label="放大第 8 張投影片">
+        <img src="assets/slides/slide-08.jpg" alt="麗山高中生物專題研究簡報第 8 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-09" data-slide="9">
+      <div class="slide-meta"><span>Slide 09</span><span>9 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-09.jpg" data-label="第 9 張投影片" aria-label="放大第 9 張投影片">
+        <img src="assets/slides/slide-09.jpg" alt="麗山高中生物專題研究簡報第 9 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-10" data-slide="10">
+      <div class="slide-meta"><span>Slide 10</span><span>10 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-10.jpg" data-label="第 10 張投影片" aria-label="放大第 10 張投影片">
+        <img src="assets/slides/slide-10.jpg" alt="麗山高中生物專題研究簡報第 10 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-11" data-slide="11">
+      <div class="slide-meta"><span>Slide 11</span><span>11 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-11.jpg" data-label="第 11 張投影片" aria-label="放大第 11 張投影片">
+        <img src="assets/slides/slide-11.jpg" alt="麗山高中生物專題研究簡報第 11 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-12" data-slide="12">
+      <div class="slide-meta"><span>Slide 12</span><span>12 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-12.jpg" data-label="第 12 張投影片" aria-label="放大第 12 張投影片">
+        <img src="assets/slides/slide-12.jpg" alt="麗山高中生物專題研究簡報第 12 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-13" data-slide="13">
+      <div class="slide-meta"><span>Slide 13</span><span>13 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-13.jpg" data-label="第 13 張投影片" aria-label="放大第 13 張投影片">
+        <img src="assets/slides/slide-13.jpg" alt="麗山高中生物專題研究簡報第 13 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-14" data-slide="14">
+      <div class="slide-meta"><span>Slide 14</span><span>14 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-14.jpg" data-label="第 14 張投影片" aria-label="放大第 14 張投影片">
+        <img src="assets/slides/slide-14.jpg" alt="麗山高中生物專題研究簡報第 14 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-15" data-slide="15">
+      <div class="slide-meta"><span>Slide 15</span><span>15 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-15.jpg" data-label="第 15 張投影片" aria-label="放大第 15 張投影片">
+        <img src="assets/slides/slide-15.jpg" alt="麗山高中生物專題研究簡報第 15 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-16" data-slide="16">
+      <div class="slide-meta"><span>Slide 16</span><span>16 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-16.jpg" data-label="第 16 張投影片" aria-label="放大第 16 張投影片">
+        <img src="assets/slides/slide-16.jpg" alt="麗山高中生物專題研究簡報第 16 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-17" data-slide="17">
+      <div class="slide-meta"><span>Slide 17</span><span>17 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-17.jpg" data-label="第 17 張投影片" aria-label="放大第 17 張投影片">
+        <img src="assets/slides/slide-17.jpg" alt="麗山高中生物專題研究簡報第 17 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-18" data-slide="18">
+      <div class="slide-meta"><span>Slide 18</span><span>18 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-18.jpg" data-label="第 18 張投影片" aria-label="放大第 18 張投影片">
+        <img src="assets/slides/slide-18.jpg" alt="麗山高中生物專題研究簡報第 18 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-19" data-slide="19">
+      <div class="slide-meta"><span>Slide 19</span><span>19 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-19.jpg" data-label="第 19 張投影片" aria-label="放大第 19 張投影片">
+        <img src="assets/slides/slide-19.jpg" alt="麗山高中生物專題研究簡報第 19 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-20" data-slide="20">
+      <div class="slide-meta"><span>Slide 20</span><span>20 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-20.jpg" data-label="第 20 張投影片" aria-label="放大第 20 張投影片">
+        <img src="assets/slides/slide-20.jpg" alt="麗山高中生物專題研究簡報第 20 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-21" data-slide="21">
+      <div class="slide-meta"><span>Slide 21</span><span>21 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-21.jpg" data-label="第 21 張投影片" aria-label="放大第 21 張投影片">
+        <img src="assets/slides/slide-21.jpg" alt="麗山高中生物專題研究簡報第 21 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-22" data-slide="22">
+      <div class="slide-meta"><span>Slide 22</span><span>22 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-22.jpg" data-label="第 22 張投影片" aria-label="放大第 22 張投影片">
+        <img src="assets/slides/slide-22.jpg" alt="麗山高中生物專題研究簡報第 22 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-23" data-slide="23">
+      <div class="slide-meta"><span>Slide 23</span><span>23 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-23.jpg" data-label="第 23 張投影片" aria-label="放大第 23 張投影片">
+        <img src="assets/slides/slide-23.jpg" alt="麗山高中生物專題研究簡報第 23 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-24" data-slide="24">
+      <div class="slide-meta"><span>Slide 24</span><span>24 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-24.jpg" data-label="第 24 張投影片" aria-label="放大第 24 張投影片">
+        <img src="assets/slides/slide-24.jpg" alt="麗山高中生物專題研究簡報第 24 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-25" data-slide="25">
+      <div class="slide-meta"><span>Slide 25</span><span>25 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-25.jpg" data-label="第 25 張投影片" aria-label="放大第 25 張投影片">
+        <img src="assets/slides/slide-25.jpg" alt="麗山高中生物專題研究簡報第 25 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-26" data-slide="26">
+      <div class="slide-meta"><span>Slide 26</span><span>26 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-26.jpg" data-label="第 26 張投影片" aria-label="放大第 26 張投影片">
+        <img src="assets/slides/slide-26.jpg" alt="麗山高中生物專題研究簡報第 26 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-27" data-slide="27">
+      <div class="slide-meta"><span>Slide 27</span><span>27 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-27.jpg" data-label="第 27 張投影片" aria-label="放大第 27 張投影片">
+        <img src="assets/slides/slide-27.jpg" alt="麗山高中生物專題研究簡報第 27 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-28" data-slide="28">
+      <div class="slide-meta"><span>Slide 28</span><span>28 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-28.jpg" data-label="第 28 張投影片" aria-label="放大第 28 張投影片">
+        <img src="assets/slides/slide-28.jpg" alt="麗山高中生物專題研究簡報第 28 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-29" data-slide="29">
+      <div class="slide-meta"><span>Slide 29</span><span>29 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-29.jpg" data-label="第 29 張投影片" aria-label="放大第 29 張投影片">
+        <img src="assets/slides/slide-29.jpg" alt="麗山高中生物專題研究簡報第 29 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-30" data-slide="30">
+      <div class="slide-meta"><span>Slide 30</span><span>30 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-30.jpg" data-label="第 30 張投影片" aria-label="放大第 30 張投影片">
+        <img src="assets/slides/slide-30.jpg" alt="麗山高中生物專題研究簡報第 30 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-31" data-slide="31">
+      <div class="slide-meta"><span>Slide 31</span><span>31 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-31.jpg" data-label="第 31 張投影片" aria-label="放大第 31 張投影片">
+        <img src="assets/slides/slide-31.jpg" alt="麗山高中生物專題研究簡報第 31 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-32" data-slide="32">
+      <div class="slide-meta"><span>Slide 32</span><span>32 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-32.jpg" data-label="第 32 張投影片" aria-label="放大第 32 張投影片">
+        <img src="assets/slides/slide-32.jpg" alt="麗山高中生物專題研究簡報第 32 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-33" data-slide="33">
+      <div class="slide-meta"><span>Slide 33</span><span>33 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-33.jpg" data-label="第 33 張投影片" aria-label="放大第 33 張投影片">
+        <img src="assets/slides/slide-33.jpg" alt="麗山高中生物專題研究簡報第 33 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-34" data-slide="34">
+      <div class="slide-meta"><span>Slide 34</span><span>34 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-34.jpg" data-label="第 34 張投影片" aria-label="放大第 34 張投影片">
+        <img src="assets/slides/slide-34.jpg" alt="麗山高中生物專題研究簡報第 34 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-35" data-slide="35">
+      <div class="slide-meta"><span>Slide 35</span><span>35 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-35.jpg" data-label="第 35 張投影片" aria-label="放大第 35 張投影片">
+        <img src="assets/slides/slide-35.jpg" alt="麗山高中生物專題研究簡報第 35 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-36" data-slide="36">
+      <div class="slide-meta"><span>Slide 36</span><span>36 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-36.jpg" data-label="第 36 張投影片" aria-label="放大第 36 張投影片">
+        <img src="assets/slides/slide-36.jpg" alt="麗山高中生物專題研究簡報第 36 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-37" data-slide="37">
+      <div class="slide-meta"><span>Slide 37</span><span>37 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-37.jpg" data-label="第 37 張投影片" aria-label="放大第 37 張投影片">
+        <img src="assets/slides/slide-37.jpg" alt="麗山高中生物專題研究簡報第 37 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-38" data-slide="38">
+      <div class="slide-meta"><span>Slide 38</span><span>38 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-38.jpg" data-label="第 38 張投影片" aria-label="放大第 38 張投影片">
+        <img src="assets/slides/slide-38.jpg" alt="麗山高中生物專題研究簡報第 38 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-39" data-slide="39">
+      <div class="slide-meta"><span>Slide 39</span><span>39 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-39.jpg" data-label="第 39 張投影片" aria-label="放大第 39 張投影片">
+        <img src="assets/slides/slide-39.jpg" alt="麗山高中生物專題研究簡報第 39 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-40" data-slide="40">
+      <div class="slide-meta"><span>Slide 40</span><span>40 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-40.jpg" data-label="第 40 張投影片" aria-label="放大第 40 張投影片">
+        <img src="assets/slides/slide-40.jpg" alt="麗山高中生物專題研究簡報第 40 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-41" data-slide="41">
+      <div class="slide-meta"><span>Slide 41</span><span>41 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-41.jpg" data-label="第 41 張投影片" aria-label="放大第 41 張投影片">
+        <img src="assets/slides/slide-41.jpg" alt="麗山高中生物專題研究簡報第 41 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-42" data-slide="42">
+      <div class="slide-meta"><span>Slide 42</span><span>42 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-42.jpg" data-label="第 42 張投影片" aria-label="放大第 42 張投影片">
+        <img src="assets/slides/slide-42.jpg" alt="麗山高中生物專題研究簡報第 42 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-43" data-slide="43">
+      <div class="slide-meta"><span>Slide 43</span><span>43 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-43.jpg" data-label="第 43 張投影片" aria-label="放大第 43 張投影片">
+        <img src="assets/slides/slide-43.jpg" alt="麗山高中生物專題研究簡報第 43 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-44" data-slide="44">
+      <div class="slide-meta"><span>Slide 44</span><span>44 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-44.jpg" data-label="第 44 張投影片" aria-label="放大第 44 張投影片">
+        <img src="assets/slides/slide-44.jpg" alt="麗山高中生物專題研究簡報第 44 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-45" data-slide="45">
+      <div class="slide-meta"><span>Slide 45</span><span>45 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-45.jpg" data-label="第 45 張投影片" aria-label="放大第 45 張投影片">
+        <img src="assets/slides/slide-45.jpg" alt="麗山高中生物專題研究簡報第 45 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-46" data-slide="46">
+      <div class="slide-meta"><span>Slide 46</span><span>46 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-46.jpg" data-label="第 46 張投影片" aria-label="放大第 46 張投影片">
+        <img src="assets/slides/slide-46.jpg" alt="麗山高中生物專題研究簡報第 46 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-47" data-slide="47">
+      <div class="slide-meta"><span>Slide 47</span><span>47 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-47.jpg" data-label="第 47 張投影片" aria-label="放大第 47 張投影片">
+        <img src="assets/slides/slide-47.jpg" alt="麗山高中生物專題研究簡報第 47 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-48" data-slide="48">
+      <div class="slide-meta"><span>Slide 48</span><span>48 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-48.jpg" data-label="第 48 張投影片" aria-label="放大第 48 張投影片">
+        <img src="assets/slides/slide-48.jpg" alt="麗山高中生物專題研究簡報第 48 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-49" data-slide="49">
+      <div class="slide-meta"><span>Slide 49</span><span>49 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-49.jpg" data-label="第 49 張投影片" aria-label="放大第 49 張投影片">
+        <img src="assets/slides/slide-49.jpg" alt="麗山高中生物專題研究簡報第 49 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-50" data-slide="50">
+      <div class="slide-meta"><span>Slide 50</span><span>50 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-50.jpg" data-label="第 50 張投影片" aria-label="放大第 50 張投影片">
+        <img src="assets/slides/slide-50.jpg" alt="麗山高中生物專題研究簡報第 50 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-51" data-slide="51">
+      <div class="slide-meta"><span>Slide 51</span><span>51 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-51.jpg" data-label="第 51 張投影片" aria-label="放大第 51 張投影片">
+        <img src="assets/slides/slide-51.jpg" alt="麗山高中生物專題研究簡報第 51 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-52" data-slide="52">
+      <div class="slide-meta"><span>Slide 52</span><span>52 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-52.jpg" data-label="第 52 張投影片" aria-label="放大第 52 張投影片">
+        <img src="assets/slides/slide-52.jpg" alt="麗山高中生物專題研究簡報第 52 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-53" data-slide="53">
+      <div class="slide-meta"><span>Slide 53</span><span>53 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-53.jpg" data-label="第 53 張投影片" aria-label="放大第 53 張投影片">
+        <img src="assets/slides/slide-53.jpg" alt="麗山高中生物專題研究簡報第 53 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-54" data-slide="54">
+      <div class="slide-meta"><span>Slide 54</span><span>54 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-54.jpg" data-label="第 54 張投影片" aria-label="放大第 54 張投影片">
+        <img src="assets/slides/slide-54.jpg" alt="麗山高中生物專題研究簡報第 54 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-55" data-slide="55">
+      <div class="slide-meta"><span>Slide 55</span><span>55 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-55.jpg" data-label="第 55 張投影片" aria-label="放大第 55 張投影片">
+        <img src="assets/slides/slide-55.jpg" alt="麗山高中生物專題研究簡報第 55 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-56" data-slide="56">
+      <div class="slide-meta"><span>Slide 56</span><span>56 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-56.jpg" data-label="第 56 張投影片" aria-label="放大第 56 張投影片">
+        <img src="assets/slides/slide-56.jpg" alt="麗山高中生物專題研究簡報第 56 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+<section class="slide-card" id="slide-57" data-slide="57">
+      <div class="slide-meta"><span>Slide 57</span><span>57 / 57</span></div>
+      <button class="slide-open" type="button" data-src="assets/slides/slide-57.jpg" data-label="第 57 張投影片" aria-label="放大第 57 張投影片">
+        <img src="assets/slides/slide-57.jpg" alt="麗山高中生物專題研究簡報第 57 張投影片" loading="lazy" decoding="async">
+      </button>
+    </section>
+      </div>
+    </main>
+
+    <footer>
+      本網頁完整收錄原 PDF 中的投影片影像；所有簡報文字與照片皆保留在投影片圖片中，未額外生成或替換圖片素材。
+    </footer>
+  </div>
+
+  <div class="presentation" id="presentation" role="dialog" aria-modal="true" aria-label="全螢幕播放簡報">
+    <div class="presentation-stage">
+      <img src="" alt="">
+    </div>
+    <div class="presentation-controls" aria-label="簡報播放控制">
+      <button class="presentation-btn" type="button" id="prevSlide">上一頁</button>
+      <div class="presentation-status" id="presentationStatus">1 / 57</div>
+      <button class="presentation-btn" type="button" id="nextSlide">下一頁</button>
+      <button class="presentation-btn presentation-close" type="button" id="closePresentation" aria-label="結束全螢幕播放">×</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="投影片放大檢視">
+    <button class="lightbox-close" type="button" aria-label="關閉放大檢視">×</button>
+    <img src="" alt="">
+    <div class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    const lightbox = document.querySelector('#lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const caption = lightbox.querySelector('.lightbox-caption');
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+    let currentButton = null;
+    const slideButtons = [...document.querySelectorAll('.slide-open')];
+    const presentation = document.querySelector('#presentation');
+    const presentationImg = presentation.querySelector('img');
+    const presentationStatus = document.querySelector('#presentationStatus');
+    const startPresentationBtn = document.querySelector('#startPresentation');
+    const prevSlideBtn = document.querySelector('#prevSlide');
+    const nextSlideBtn = document.querySelector('#nextSlide');
+    const closePresentationBtn = document.querySelector('#closePresentation');
+    let presentationIndex = 0;
+
+    function openLightbox(button) {
+      currentButton = button;
+      lightboxImg.src = button.dataset.src;
+      lightboxImg.alt = button.dataset.label;
+      caption.textContent = button.dataset.label;
+      lightbox.classList.add('is-open');
+      closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightboxImg.src = '';
+      if (currentButton) currentButton.focus();
+    }
+
+    function getCurrentSlideIndex() {
+      const cards = [...document.querySelectorAll('.slide-card')];
+      const midpoint = window.scrollY + window.innerHeight / 2;
+      const current = cards.reduce((best, card, index) => {
+        const rect = card.getBoundingClientRect();
+        const center = window.scrollY + rect.top + rect.height / 2;
+        return Math.abs(center - midpoint) < Math.abs(best.center - midpoint)
+          ? { index, center }
+          : best;
+      }, { index: 0, center: Infinity });
+      return current.index;
+    }
+
+    function updatePresentation(index) {
+      presentationIndex = Math.max(0, Math.min(slideButtons.length - 1, index));
+      const slide = slideButtons[presentationIndex];
+      presentationImg.src = slide.dataset.src;
+      presentationImg.alt = slide.dataset.label;
+      presentationStatus.textContent = `${presentationIndex + 1} / ${slideButtons.length}`;
+      prevSlideBtn.disabled = presentationIndex === 0;
+      nextSlideBtn.disabled = presentationIndex === slideButtons.length - 1;
+    }
+
+    async function openPresentation(index = getCurrentSlideIndex()) {
+      updatePresentation(index);
+      presentation.classList.add('is-open');
+      document.body.classList.add('is-presenting');
+      closeLightbox();
+      try {
+        if (!document.fullscreenElement && presentation.requestFullscreen) {
+          await presentation.requestFullscreen();
+        }
+      } catch (error) {
+        // Some browsers block fullscreen outside trusted gestures; the overlay still works.
+      }
+      nextSlideBtn.focus();
+    }
+
+    function closePresentation() {
+      presentation.classList.remove('is-open');
+      document.body.classList.remove('is-presenting');
+      presentationImg.src = '';
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      startPresentationBtn.focus();
+    }
+
+    slideButtons.forEach((button) => {
+      button.addEventListener('click', () => openLightbox(button));
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+      if (!presentation.classList.contains('is-open')) return;
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+        event.preventDefault();
+        updatePresentation(presentationIndex - 1);
+      }
+      if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') {
+        event.preventDefault();
+        updatePresentation(presentationIndex + 1);
+      }
+      if (event.key === 'Home') {
+        event.preventDefault();
+        updatePresentation(0);
+      }
+      if (event.key === 'End') {
+        event.preventDefault();
+        updatePresentation(slideButtons.length - 1);
+      }
+      if (event.key === 'Escape') closePresentation();
+    });
+
+    startPresentationBtn.addEventListener('click', () => openPresentation());
+    prevSlideBtn.addEventListener('click', () => updatePresentation(presentationIndex - 1));
+    nextSlideBtn.addEventListener('click', () => updatePresentation(presentationIndex + 1));
+    closePresentationBtn.addEventListener('click', closePresentation);
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && presentation.classList.contains('is-open')) {
+        presentation.classList.remove('is-open');
+        document.body.classList.remove('is-presenting');
+        presentationImg.src = '';
+      }
+    });
+
+    document.querySelector('#expandAll').addEventListener('click', () => {
+      const cards = [...document.querySelectorAll('.slide-card')];
+      const current = cards[getCurrentSlideIndex()];
+      const button = current.querySelector('.slide-open');
+      openLightbox(button);
+    });
+  </script>
+</body>
+</html>
