@@ -260,6 +260,82 @@
       background: #fff;
     }
 
+
+
+    .voice-select, .voice-number, .voice-check {
+      min-height: 39px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      padding: 8px 10px;
+    }
+    .voice-select { max-width: 170px; }
+    .voice-number { width: 74px; }
+    .voice-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .voice-check input { width: 16px; height: 16px; accent-color: var(--green); }
+
+    .slide-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(280px, .9fr);
+      min-height: 0;
+    }
+    .slide-content .slide-open { height: 100%; }
+    .narration-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border-left: 1px solid var(--line);
+      background: linear-gradient(180deg, #fffdf7, #f8f0e3);
+    }
+    .narration-panel h3 {
+      margin: 0;
+      color: var(--green);
+      font-size: 1rem;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+    .narration-panel p {
+      margin: 0;
+      color: #344139;
+      font-size: .98rem;
+      line-height: 1.72;
+    }
+    .narration-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .narration-btn {
+      appearance: none;
+      border: 1px solid rgba(37, 88, 75, .24);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--green);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 800;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .narration-btn:hover { border-color: rgba(239,141,49,.65); background: #fff7eb; }
+    .narration-btn.is-speaking, .action-btn.is-speaking, .presentation-btn.is-speaking {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #111;
+    }
+
     .lightbox {
       position: fixed;
       inset: 0;
@@ -341,7 +417,7 @@
       width: min(720px, calc(100% - 28px));
       min-height: 58px;
       display: grid;
-      grid-template-columns: auto 1fr auto auto;
+      grid-template-columns: auto 1fr auto auto auto;
       align-items: center;
       gap: 10px;
       padding: 10px;
@@ -397,6 +473,11 @@
       .summary-inner { align-items: flex-start; flex-direction: column; padding: 12px 0; }
       .actions { justify-content: flex-start; }
       main { grid-template-columns: 1fr; margin-top: 20px; }
+
+      .slide-content { grid-template-columns: 1fr; }
+      .narration-panel { border-left: 0; border-top: 1px solid var(--line); }
+      .voice-select { max-width: 100%; }
+
       .toc { position: static; }
       .toc-grid { grid-template-columns: repeat(8, 1fr); max-height: none; overflow: visible; }
     }
@@ -409,7 +490,7 @@
       .slide-meta { padding: 0 12px; }
       .presentation-stage { padding: 12px 10px 104px; }
       .presentation-controls {
-        grid-template-columns: 1fr 1fr auto;
+        grid-template-columns: 1fr 1fr auto auto;
         gap: 8px;
       }
       .presentation-status {
@@ -450,6 +531,13 @@
         <div class="summary-title"><span>完整簡報網頁版</span><small>57 張投影片</small></div>
         <div class="actions">
           <button class="action-btn primary" type="button" id="startPresentation">全螢幕播放</button>
+          <button class="action-btn" type="button" id="speakCurrent">朗讀目前頁</button>
+          <button class="action-btn" type="button" id="autoNarrate">自動朗讀</button>
+          <label class="voice-check" title="勾選後會等旁白朗讀完才換到下一頁"><input type="checkbox" id="waitForSpeech" checked>唸完換頁</label>
+          <select class="voice-select" id="voiceSelect" aria-label="選擇朗讀語音"></select>
+          <input class="voice-number" id="rateInput" type="number" min="0.5" max="2" step="0.05" value="0.95" aria-label="語速">
+          <input class="voice-number" id="pitchInput" type="number" min="0.5" max="1.5" step="0.05" value="1.0" aria-label="音調">
+          <input class="voice-number" id="autoSeconds" type="number" min="3" max="120" step="1" value="10" aria-label="自動播放秒數">
           <button class="action-btn" type="button" id="expandAll">放大目前投影片</button>
           <button class="action-btn" type="button" onclick="window.print()">列印 / 另存 PDF</button>
           <a class="action-btn" href="https://sites.google.com/lssh.tp.edu.tw/biology/%E9%A6%96%E9%A0%81" target="_blank" rel="noopener">麗山生物科網頁</a>
@@ -523,347 +611,860 @@
 
       <div class="slides">
         <section class="slide-card" id="slide-01" data-slide="1">
-      <div class="slide-meta"><span>Slide 01</span><span>1 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-01.jpg" data-label="第 1 張投影片" aria-label="放大第 1 張投影片">
-        <img src="assets/slides/slide-01.jpg" alt="麗山高中生物專題研究簡報第 1 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-02" data-slide="2">
-      <div class="slide-meta"><span>Slide 02</span><span>2 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-02.jpg" data-label="第 2 張投影片" aria-label="放大第 2 張投影片">
-        <img src="assets/slides/slide-02.jpg" alt="麗山高中生物專題研究簡報第 2 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-03" data-slide="3">
-      <div class="slide-meta"><span>Slide 03</span><span>3 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-03.jpg" data-label="第 3 張投影片" aria-label="放大第 3 張投影片">
-        <img src="assets/slides/slide-03.jpg" alt="麗山高中生物專題研究簡報第 3 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-04" data-slide="4">
-      <div class="slide-meta"><span>Slide 04</span><span>4 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-04.jpg" data-label="第 4 張投影片" aria-label="放大第 4 張投影片">
-        <img src="assets/slides/slide-04.jpg" alt="麗山高中生物專題研究簡報第 4 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-05" data-slide="5">
-      <div class="slide-meta"><span>Slide 05</span><span>5 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-05.jpg" data-label="第 5 張投影片" aria-label="放大第 5 張投影片">
-        <img src="assets/slides/slide-05.jpg" alt="麗山高中生物專題研究簡報第 5 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-06" data-slide="6">
-      <div class="slide-meta"><span>Slide 06</span><span>6 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-06.jpg" data-label="第 6 張投影片" aria-label="放大第 6 張投影片">
-        <img src="assets/slides/slide-06.jpg" alt="麗山高中生物專題研究簡報第 6 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-07" data-slide="7">
-      <div class="slide-meta"><span>Slide 07</span><span>7 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-07.jpg" data-label="第 7 張投影片" aria-label="放大第 7 張投影片">
-        <img src="assets/slides/slide-07.jpg" alt="麗山高中生物專題研究簡報第 7 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-08" data-slide="8">
-      <div class="slide-meta"><span>Slide 08</span><span>8 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-08.jpg" data-label="第 8 張投影片" aria-label="放大第 8 張投影片">
-        <img src="assets/slides/slide-08.jpg" alt="麗山高中生物專題研究簡報第 8 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-09" data-slide="9">
-      <div class="slide-meta"><span>Slide 09</span><span>9 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-09.jpg" data-label="第 9 張投影片" aria-label="放大第 9 張投影片">
-        <img src="assets/slides/slide-09.jpg" alt="麗山高中生物專題研究簡報第 9 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-10" data-slide="10">
-      <div class="slide-meta"><span>Slide 10</span><span>10 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-10.jpg" data-label="第 10 張投影片" aria-label="放大第 10 張投影片">
-        <img src="assets/slides/slide-10.jpg" alt="麗山高中生物專題研究簡報第 10 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-11" data-slide="11">
-      <div class="slide-meta"><span>Slide 11</span><span>11 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-11.jpg" data-label="第 11 張投影片" aria-label="放大第 11 張投影片">
-        <img src="assets/slides/slide-11.jpg" alt="麗山高中生物專題研究簡報第 11 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-12" data-slide="12">
-      <div class="slide-meta"><span>Slide 12</span><span>12 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-12.jpg" data-label="第 12 張投影片" aria-label="放大第 12 張投影片">
-        <img src="assets/slides/slide-12.jpg" alt="麗山高中生物專題研究簡報第 12 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-13" data-slide="13">
-      <div class="slide-meta"><span>Slide 13</span><span>13 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-13.jpg" data-label="第 13 張投影片" aria-label="放大第 13 張投影片">
-        <img src="assets/slides/slide-13.jpg" alt="麗山高中生物專題研究簡報第 13 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-14" data-slide="14">
-      <div class="slide-meta"><span>Slide 14</span><span>14 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-14.jpg" data-label="第 14 張投影片" aria-label="放大第 14 張投影片">
-        <img src="assets/slides/slide-14.jpg" alt="麗山高中生物專題研究簡報第 14 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-15" data-slide="15">
-      <div class="slide-meta"><span>Slide 15</span><span>15 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-15.jpg" data-label="第 15 張投影片" aria-label="放大第 15 張投影片">
-        <img src="assets/slides/slide-15.jpg" alt="麗山高中生物專題研究簡報第 15 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-16" data-slide="16">
-      <div class="slide-meta"><span>Slide 16</span><span>16 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-16.jpg" data-label="第 16 張投影片" aria-label="放大第 16 張投影片">
-        <img src="assets/slides/slide-16.jpg" alt="麗山高中生物專題研究簡報第 16 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-17" data-slide="17">
-      <div class="slide-meta"><span>Slide 17</span><span>17 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-17.jpg" data-label="第 17 張投影片" aria-label="放大第 17 張投影片">
-        <img src="assets/slides/slide-17.jpg" alt="麗山高中生物專題研究簡報第 17 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-18" data-slide="18">
-      <div class="slide-meta"><span>Slide 18</span><span>18 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-18.jpg" data-label="第 18 張投影片" aria-label="放大第 18 張投影片">
-        <img src="assets/slides/slide-18.jpg" alt="麗山高中生物專題研究簡報第 18 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-19" data-slide="19">
-      <div class="slide-meta"><span>Slide 19</span><span>19 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-19.jpg" data-label="第 19 張投影片" aria-label="放大第 19 張投影片">
-        <img src="assets/slides/slide-19.jpg" alt="麗山高中生物專題研究簡報第 19 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-20" data-slide="20">
-      <div class="slide-meta"><span>Slide 20</span><span>20 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-20.jpg" data-label="第 20 張投影片" aria-label="放大第 20 張投影片">
-        <img src="assets/slides/slide-20.jpg" alt="麗山高中生物專題研究簡報第 20 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-21" data-slide="21">
-      <div class="slide-meta"><span>Slide 21</span><span>21 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-21.jpg" data-label="第 21 張投影片" aria-label="放大第 21 張投影片">
-        <img src="assets/slides/slide-21.jpg" alt="麗山高中生物專題研究簡報第 21 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-22" data-slide="22">
-      <div class="slide-meta"><span>Slide 22</span><span>22 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-22.jpg" data-label="第 22 張投影片" aria-label="放大第 22 張投影片">
-        <img src="assets/slides/slide-22.jpg" alt="麗山高中生物專題研究簡報第 22 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-23" data-slide="23">
-      <div class="slide-meta"><span>Slide 23</span><span>23 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-23.jpg" data-label="第 23 張投影片" aria-label="放大第 23 張投影片">
-        <img src="assets/slides/slide-23.jpg" alt="麗山高中生物專題研究簡報第 23 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-24" data-slide="24">
-      <div class="slide-meta"><span>Slide 24</span><span>24 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-24.jpg" data-label="第 24 張投影片" aria-label="放大第 24 張投影片">
-        <img src="assets/slides/slide-24.jpg" alt="麗山高中生物專題研究簡報第 24 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-25" data-slide="25">
-      <div class="slide-meta"><span>Slide 25</span><span>25 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-25.jpg" data-label="第 25 張投影片" aria-label="放大第 25 張投影片">
-        <img src="assets/slides/slide-25.jpg" alt="麗山高中生物專題研究簡報第 25 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-26" data-slide="26">
-      <div class="slide-meta"><span>Slide 26</span><span>26 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-26.jpg" data-label="第 26 張投影片" aria-label="放大第 26 張投影片">
-        <img src="assets/slides/slide-26.jpg" alt="麗山高中生物專題研究簡報第 26 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-27" data-slide="27">
-      <div class="slide-meta"><span>Slide 27</span><span>27 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-27.jpg" data-label="第 27 張投影片" aria-label="放大第 27 張投影片">
-        <img src="assets/slides/slide-27.jpg" alt="麗山高中生物專題研究簡報第 27 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-28" data-slide="28">
-      <div class="slide-meta"><span>Slide 28</span><span>28 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-28.jpg" data-label="第 28 張投影片" aria-label="放大第 28 張投影片">
-        <img src="assets/slides/slide-28.jpg" alt="麗山高中生物專題研究簡報第 28 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-29" data-slide="29">
-      <div class="slide-meta"><span>Slide 29</span><span>29 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-29.jpg" data-label="第 29 張投影片" aria-label="放大第 29 張投影片">
-        <img src="assets/slides/slide-29.jpg" alt="麗山高中生物專題研究簡報第 29 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-30" data-slide="30">
-      <div class="slide-meta"><span>Slide 30</span><span>30 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-30.jpg" data-label="第 30 張投影片" aria-label="放大第 30 張投影片">
-        <img src="assets/slides/slide-30.jpg" alt="麗山高中生物專題研究簡報第 30 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-31" data-slide="31">
-      <div class="slide-meta"><span>Slide 31</span><span>31 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-31.jpg" data-label="第 31 張投影片" aria-label="放大第 31 張投影片">
-        <img src="assets/slides/slide-31.jpg" alt="麗山高中生物專題研究簡報第 31 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-32" data-slide="32">
-      <div class="slide-meta"><span>Slide 32</span><span>32 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-32.jpg" data-label="第 32 張投影片" aria-label="放大第 32 張投影片">
-        <img src="assets/slides/slide-32.jpg" alt="麗山高中生物專題研究簡報第 32 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-33" data-slide="33">
-      <div class="slide-meta"><span>Slide 33</span><span>33 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-33.jpg" data-label="第 33 張投影片" aria-label="放大第 33 張投影片">
-        <img src="assets/slides/slide-33.jpg" alt="麗山高中生物專題研究簡報第 33 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-34" data-slide="34">
-      <div class="slide-meta"><span>Slide 34</span><span>34 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-34.jpg" data-label="第 34 張投影片" aria-label="放大第 34 張投影片">
-        <img src="assets/slides/slide-34.jpg" alt="麗山高中生物專題研究簡報第 34 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-35" data-slide="35">
-      <div class="slide-meta"><span>Slide 35</span><span>35 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-35.jpg" data-label="第 35 張投影片" aria-label="放大第 35 張投影片">
-        <img src="assets/slides/slide-35.jpg" alt="麗山高中生物專題研究簡報第 35 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-36" data-slide="36">
-      <div class="slide-meta"><span>Slide 36</span><span>36 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-36.jpg" data-label="第 36 張投影片" aria-label="放大第 36 張投影片">
-        <img src="assets/slides/slide-36.jpg" alt="麗山高中生物專題研究簡報第 36 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-37" data-slide="37">
-      <div class="slide-meta"><span>Slide 37</span><span>37 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-37.jpg" data-label="第 37 張投影片" aria-label="放大第 37 張投影片">
-        <img src="assets/slides/slide-37.jpg" alt="麗山高中生物專題研究簡報第 37 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-38" data-slide="38">
-      <div class="slide-meta"><span>Slide 38</span><span>38 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-38.jpg" data-label="第 38 張投影片" aria-label="放大第 38 張投影片">
-        <img src="assets/slides/slide-38.jpg" alt="麗山高中生物專題研究簡報第 38 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-39" data-slide="39">
-      <div class="slide-meta"><span>Slide 39</span><span>39 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-39.jpg" data-label="第 39 張投影片" aria-label="放大第 39 張投影片">
-        <img src="assets/slides/slide-39.jpg" alt="麗山高中生物專題研究簡報第 39 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-40" data-slide="40">
-      <div class="slide-meta"><span>Slide 40</span><span>40 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-40.jpg" data-label="第 40 張投影片" aria-label="放大第 40 張投影片">
-        <img src="assets/slides/slide-40.jpg" alt="麗山高中生物專題研究簡報第 40 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-41" data-slide="41">
-      <div class="slide-meta"><span>Slide 41</span><span>41 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-41.jpg" data-label="第 41 張投影片" aria-label="放大第 41 張投影片">
-        <img src="assets/slides/slide-41.jpg" alt="麗山高中生物專題研究簡報第 41 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-42" data-slide="42">
-      <div class="slide-meta"><span>Slide 42</span><span>42 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-42.jpg" data-label="第 42 張投影片" aria-label="放大第 42 張投影片">
-        <img src="assets/slides/slide-42.jpg" alt="麗山高中生物專題研究簡報第 42 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-43" data-slide="43">
-      <div class="slide-meta"><span>Slide 43</span><span>43 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-43.jpg" data-label="第 43 張投影片" aria-label="放大第 43 張投影片">
-        <img src="assets/slides/slide-43.jpg" alt="麗山高中生物專題研究簡報第 43 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-44" data-slide="44">
-      <div class="slide-meta"><span>Slide 44</span><span>44 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-44.jpg" data-label="第 44 張投影片" aria-label="放大第 44 張投影片">
-        <img src="assets/slides/slide-44.jpg" alt="麗山高中生物專題研究簡報第 44 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-45" data-slide="45">
-      <div class="slide-meta"><span>Slide 45</span><span>45 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-45.jpg" data-label="第 45 張投影片" aria-label="放大第 45 張投影片">
-        <img src="assets/slides/slide-45.jpg" alt="麗山高中生物專題研究簡報第 45 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-46" data-slide="46">
-      <div class="slide-meta"><span>Slide 46</span><span>46 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-46.jpg" data-label="第 46 張投影片" aria-label="放大第 46 張投影片">
-        <img src="assets/slides/slide-46.jpg" alt="麗山高中生物專題研究簡報第 46 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-47" data-slide="47">
-      <div class="slide-meta"><span>Slide 47</span><span>47 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-47.jpg" data-label="第 47 張投影片" aria-label="放大第 47 張投影片">
-        <img src="assets/slides/slide-47.jpg" alt="麗山高中生物專題研究簡報第 47 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-48" data-slide="48">
-      <div class="slide-meta"><span>Slide 48</span><span>48 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-48.jpg" data-label="第 48 張投影片" aria-label="放大第 48 張投影片">
-        <img src="assets/slides/slide-48.jpg" alt="麗山高中生物專題研究簡報第 48 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-49" data-slide="49">
-      <div class="slide-meta"><span>Slide 49</span><span>49 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-49.jpg" data-label="第 49 張投影片" aria-label="放大第 49 張投影片">
-        <img src="assets/slides/slide-49.jpg" alt="麗山高中生物專題研究簡報第 49 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-50" data-slide="50">
-      <div class="slide-meta"><span>Slide 50</span><span>50 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-50.jpg" data-label="第 50 張投影片" aria-label="放大第 50 張投影片">
-        <img src="assets/slides/slide-50.jpg" alt="麗山高中生物專題研究簡報第 50 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-51" data-slide="51">
-      <div class="slide-meta"><span>Slide 51</span><span>51 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-51.jpg" data-label="第 51 張投影片" aria-label="放大第 51 張投影片">
-        <img src="assets/slides/slide-51.jpg" alt="麗山高中生物專題研究簡報第 51 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-52" data-slide="52">
-      <div class="slide-meta"><span>Slide 52</span><span>52 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-52.jpg" data-label="第 52 張投影片" aria-label="放大第 52 張投影片">
-        <img src="assets/slides/slide-52.jpg" alt="麗山高中生物專題研究簡報第 52 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-53" data-slide="53">
-      <div class="slide-meta"><span>Slide 53</span><span>53 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-53.jpg" data-label="第 53 張投影片" aria-label="放大第 53 張投影片">
-        <img src="assets/slides/slide-53.jpg" alt="麗山高中生物專題研究簡報第 53 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-54" data-slide="54">
-      <div class="slide-meta"><span>Slide 54</span><span>54 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-54.jpg" data-label="第 54 張投影片" aria-label="放大第 54 張投影片">
-        <img src="assets/slides/slide-54.jpg" alt="麗山高中生物專題研究簡報第 54 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-55" data-slide="55">
-      <div class="slide-meta"><span>Slide 55</span><span>55 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-55.jpg" data-label="第 55 張投影片" aria-label="放大第 55 張投影片">
-        <img src="assets/slides/slide-55.jpg" alt="麗山高中生物專題研究簡報第 55 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-56" data-slide="56">
-      <div class="slide-meta"><span>Slide 56</span><span>56 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-56.jpg" data-label="第 56 張投影片" aria-label="放大第 56 張投影片">
-        <img src="assets/slides/slide-56.jpg" alt="麗山高中生物專題研究簡報第 56 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
-<section class="slide-card" id="slide-57" data-slide="57">
-      <div class="slide-meta"><span>Slide 57</span><span>57 / 57</span></div>
-      <button class="slide-open" type="button" data-src="assets/slides/slide-57.jpg" data-label="第 57 張投影片" aria-label="放大第 57 張投影片">
-        <img src="assets/slides/slide-57.jpg" alt="麗山高中生物專題研究簡報第 57 張投影片" loading="lazy" decoding="async">
-      </button>
-    </section>
+          <div class="slide-meta"><span>Slide 01</span><span>1 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-01.jpg" data-label="第 1 張投影片" aria-label="放大第 1 張投影片">
+              <img src="assets/slides/slide-01.jpg" alt="麗山高中生物專題研究簡報第 1 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 1 張投影片旁白">
+              <h3>開場</h3>
+              <p>我們從麗山的校本課程談起，不只是介紹一門課，而是回到學生怎麼從生活中的觀察，慢慢走向真正能提出問題、設計方法、累積證據的研究歷程。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="1">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-02" data-slide="2">
+          <div class="slide-meta"><span>Slide 02</span><span>2 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-02.jpg" data-label="第 2 張投影片" aria-label="放大第 2 張投影片">
+              <img src="assets/slides/slide-02.jpg" alt="麗山高中生物專題研究簡報第 2 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 2 張投影片旁白">
+              <h3>校園與環境</h3>
+              <p>從空中看麗山，會發現學校不是孤立在都市裡的一棟建築，而是和內湖山系、社區環境、校園綠地緊密連在一起。這樣的地理位置，讓學生很自然就能把課堂知識帶到真實環境中驗證。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="2">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-03" data-slide="3">
+          <div class="slide-meta"><span>Slide 03</span><span>3 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-03.jpg" data-label="第 3 張投影片" aria-label="放大第 3 張投影片">
+              <img src="assets/slides/slide-03.jpg" alt="麗山高中生物專題研究簡報第 3 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 3 張投影片旁白">
+              <h3>金面山與生態資源</h3>
+              <p>校園旁邊就是金面山保護區，對生物課程來說，這是一個很難得的條件。學生不需要等到遠征式的戶外教學，日常上課就能接觸多樣的植物、昆蟲與棲地，研究題目也常常從這些現場經驗長出來。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="3">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-04" data-slide="4">
+          <div class="slide-meta"><span>Slide 04</span><span>4 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-04.jpg" data-label="第 4 張投影片" aria-label="放大第 4 張投影片">
+              <img src="assets/slides/slide-04.jpg" alt="麗山高中生物專題研究簡報第 4 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 4 張投影片旁白">
+              <h3>校園生物研究</h3>
+              <p>我們希望學生理解，科學研究不一定從昂貴儀器開始，也可以從身邊一片葉子、一顆種子、一隻昆蟲開始。重點是能不能把好奇心轉成可觀察、可測量、可討論的問題。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="4">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-05" data-slide="5">
+          <div class="slide-meta"><span>Slide 05</span><span>5 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-05.jpg" data-label="第 5 張投影片" aria-label="放大第 5 張投影片">
+              <img src="assets/slides/slide-05.jpg" alt="麗山高中生物專題研究簡報第 5 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 5 張投影片旁白">
+              <h3>教學空間</h3>
+              <p>生物專科教室與實驗室，扮演的是學生研究基地的角色。高一、高二跑班上課，讓不同班級的學生在共同空間中累積基礎；到了專題研究，實驗室就成為討論、試作、失敗後再修正的地方。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="5">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-06" data-slide="6">
+          <div class="slide-meta"><span>Slide 06</span><span>6 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-06.jpg" data-label="第 6 張投影片" aria-label="放大第 6 張投影片">
+              <img src="assets/slides/slide-06.jpg" alt="麗山高中生物專題研究簡報第 6 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 6 張投影片旁白">
+              <h3>兩年課程架構</h3>
+              <p>整個課程不是把學生直接丟進研究，而是用兩年的時間逐步搭鷹架。高一先探索領域與建立方法，高二再進入完整研究與公開發表；這樣的安排，讓全體學生都有機會經歷一段完整的科學探究歷程。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="6">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-07" data-slide="7">
+          <div class="slide-meta"><span>Slide 07</span><span>7 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-07.jpg" data-label="第 7 張投影片" aria-label="放大第 7 張投影片">
+              <img src="assets/slides/slide-07.jpg" alt="麗山高中生物專題研究簡報第 7 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 7 張投影片旁白">
+              <h3>領域探索</h3>
+              <p>高一的領域探索，重點在於打開學生的觀察視野。校園生物仿生科技這類主題，能讓學生發現自然構造不是只是課本名詞，而是可以被分析、模仿，甚至轉化成設計靈感的材料。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="7">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-08" data-slide="8">
+          <div class="slide-meta"><span>Slide 08</span><span>8 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-08.jpg" data-label="第 8 張投影片" aria-label="放大第 8 張投影片">
+              <img src="assets/slides/slide-08.jpg" alt="麗山高中生物專題研究簡報第 8 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 8 張投影片旁白">
+              <h3>鬼針草種子</h3>
+              <p>鬼針草種子為什麼能附著在衣物或動物身上，這個看似日常的小問題，其實很適合訓練學生使用微距鏡頭觀察幾何結構。當學生看見倒鉤、角度與接觸面的關係，抽象的功能就變成可以被證明的現象。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="8">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-09" data-slide="9">
+          <div class="slide-meta"><span>Slide 09</span><span>9 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-09.jpg" data-label="第 9 張投影片" aria-label="放大第 9 張投影片">
+              <img src="assets/slides/slide-09.jpg" alt="麗山高中生物專題研究簡報第 9 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 9 張投影片旁白">
+              <h3>蓮葉效應</h3>
+              <p>葉片表面的水滴形狀，提供了學生理解表面張力與疏水性的入口。透過量測接觸角，學生會發現「看起來會不會沾水」可以被轉化成數據，也能進一步比較不同植物的表面特性。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="9">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-10" data-slide="10">
+          <div class="slide-meta"><span>Slide 10</span><span>10 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-10.jpg" data-label="第 10 張投影片" aria-label="放大第 10 張投影片">
+              <img src="assets/slides/slide-10.jpg" alt="麗山高中生物專題研究簡報第 10 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 10 張投影片旁白">
+              <h3>荷重測試</h3>
+              <p>仿生研究最有意思的地方，是它會逼學生把觀察推進到測試。當種子、葉片或構造被拿來做荷重與功能分析時，學生開始學會用實驗去回答「這個構造到底有沒有用」。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="10">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-11" data-slide="11">
+          <div class="slide-meta"><span>Slide 11</span><span>11 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-11.jpg" data-label="第 11 張投影片" aria-label="放大第 11 張投影片">
+              <img src="assets/slides/slide-11.jpg" alt="麗山高中生物專題研究簡報第 11 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 11 張投影片旁白">
+              <h3>形態與功能</h3>
+              <p>這一類課程常常會遇到圖像很多、資料很碎的情況，因此教師要引導學生抓住主軸：自然界的形態不是裝飾，而是長期適應後留下的功能線索。學生只要能看出這一點，研究就有了方向。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="11">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-12" data-slide="12">
+          <div class="slide-meta"><span>Slide 12</span><span>12 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-12.jpg" data-label="第 12 張投影片" aria-label="放大第 12 張投影片">
+              <img src="assets/slides/slide-12.jpg" alt="麗山高中生物專題研究簡報第 12 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 12 張投影片旁白">
+              <h3>田野實察</h3>
+              <p>走進保護區後，山林就成為最生動的戶外教室。學生在現場看到濕度、光照、地形與物種分布的關係，會比只在教室裡聽講更容易體認，生物學其實是一門很重視情境的科學。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="12">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-13" data-slide="13">
+          <div class="slide-meta"><span>Slide 13</span><span>13 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-13.jpg" data-label="第 13 張投影片" aria-label="放大第 13 張投影片">
+              <img src="assets/slides/slide-13.jpg" alt="麗山高中生物專題研究簡報第 13 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 13 張投影片旁白">
+              <h3>戶外觀察</h3>
+              <p>田野學習需要的是慢下來的能力。學生要練習辨認、記錄、比較，也要學會尊重環境與生命；這些看似基本的習慣，正是日後能不能做好研究的基礎。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="13">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-14" data-slide="14">
+          <div class="slide-meta"><span>Slide 14</span><span>14 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-14.jpg" data-label="第 14 張投影片" aria-label="放大第 14 張投影片">
+              <img src="assets/slides/slide-14.jpg" alt="麗山高中生物專題研究簡報第 14 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 14 張投影片旁白">
+              <h3>生物材料與仿生</h3>
+              <p>從穗花棋盤腳到蚯蚓移動，學生看到的是生物形態與工程應用之間的連結。這種跨領域思考，能讓學生理解生物專題不只是生物知識的延伸，也可以和設計、機械、材料與資訊產生對話。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="14">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-15" data-slide="15">
+          <div class="slide-meta"><span>Slide 15</span><span>15 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-15.jpg" data-label="第 15 張投影片" aria-label="放大第 15 張投影片">
+              <img src="assets/slides/slide-15.jpg" alt="麗山高中生物專題研究簡報第 15 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 15 張投影片旁白">
+              <h3>仿生方案報告</h3>
+              <p>最後的方案報告，是把觀察、資料、設計與表達整合起來。學生不只是展示一個作品，而是在練習把自己的推論說清楚，讓別人理解這個構想從哪裡來、為什麼值得嘗試。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="15">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-16" data-slide="16">
+          <div class="slide-meta"><span>Slide 16</span><span>16 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-16.jpg" data-label="第 16 張投影片" aria-label="放大第 16 張投影片">
+              <img src="assets/slides/slide-16.jpg" alt="麗山高中生物專題研究簡報第 16 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 16 張投影片旁白">
+              <h3>專題主軸</h3>
+              <p>進入生物專題後，我們期待學生從探索未知開始，逐步走向更接近學術研究的歷程。這中間包含初探、研究、發表與進階挑戰，每一段都在培養不同層次的能力。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="16">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-17" data-slide="17">
+          <div class="slide-meta"><span>Slide 17</span><span>17 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-17.jpg" data-label="第 17 張投影片" aria-label="放大第 17 張投影片">
+              <img src="assets/slides/slide-17.jpg" alt="麗山高中生物專題研究簡報第 17 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 17 張投影片旁白">
+              <h3>校本課程架構</h3>
+              <p>麗山的專題研究可貴之處，在於它不是少數學生的社團活動，而是全體學生必修的校本課程。固定時段、完整學分與公開發表機制，讓研究不只是興趣，而成為學校共同重視的學習經驗。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="17">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-18" data-slide="18">
+          <div class="slide-meta"><span>Slide 18</span><span>18 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-18.jpg" data-label="第 18 張投影片" aria-label="放大第 18 張投影片">
+              <img src="assets/slides/slide-18.jpg" alt="麗山高中生物專題研究簡報第 18 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 18 張投影片旁白">
+              <h3>學術研究型專題</h3>
+              <p>生物專題雖然以生命科學為核心，但實作時往往會結合數學、物理、化學與資訊。學生從自然觀察出發，再把好奇心轉成假說與實驗設計，這就是從生活經驗走向學術研究的關鍵一步。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="18">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-19" data-slide="19">
+          <div class="slide-meta"><span>Slide 19</span><span>19 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-19.jpg" data-label="第 19 張投影片" aria-label="放大第 19 張投影片">
+              <img src="assets/slides/slide-19.jpg" alt="麗山高中生物專題研究簡報第 19 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 19 張投影片旁白">
+              <h3>和尚蟹行為</h3>
+              <p>和尚蟹下鑽旋轉挖洞的研究，讓學生把濕地觀察、形態量測與行為分析結合起來。這樣的題目很適合訓練學生理解，動物的行為並不是只用描述就結束，還可以用比例、軌跡與力學概念加以分析。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="19">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-20" data-slide="20">
+          <div class="slide-meta"><span>Slide 20</span><span>20 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-20.jpg" data-label="第 20 張投影片" aria-label="放大第 20 張投影片">
+              <img src="assets/slides/slide-20.jpg" alt="麗山高中生物專題研究簡報第 20 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 20 張投影片旁白">
+              <h3>蝌蚪眼睛位置與視覺</h3>
+              <p>蝌蚪是生活在水中的青蛙幼體，眼睛位置與視覺變化很適合作為發育生物學的研究題目。學生透過影像量測，觀察雙眼間距、頭部型態與水中生活方式的關聯，進一步理解幼體到成體過程中形態改變背後的適應意義。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="20">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-21" data-slide="21">
+          <div class="slide-meta"><span>Slide 21</span><span>21 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-21.jpg" data-label="第 21 張投影片" aria-label="放大第 21 張投影片">
+              <img src="assets/slides/slide-21.jpg" alt="麗山高中生物專題研究簡報第 21 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 21 張投影片旁白">
+              <h3>馬陸捲曲幾何</h3>
+              <p>馬陸受到驚嚇時會捲曲成規律的螺旋，這個現象把生物行為和數學模型連在一起。學生透過影像標定取出座標點，會發現一個看似可愛的防禦姿態，其實可以成為嚴謹建模的材料。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="21">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-22" data-slide="22">
+          <div class="slide-meta"><span>Slide 22</span><span>22 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-22.jpg" data-label="第 22 張投影片" aria-label="放大第 22 張投影片">
+              <img src="assets/slides/slide-22.jpg" alt="麗山高中生物專題研究簡報第 22 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 22 張投影片旁白">
+              <h3>數學建模</h3>
+              <p>當學生開始比較阿基米德螺線、對數螺線或其他模型時，研究就不再停留在「像不像」。他們必須用資料去判斷哪一個模型更能解釋現象，這正是科學推論最重要的訓練。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="22">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-23" data-slide="23">
+          <div class="slide-meta"><span>Slide 23</span><span>23 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-23.jpg" data-label="第 23 張投影片" aria-label="放大第 23 張投影片">
+              <img src="assets/slides/slide-23.jpg" alt="麗山高中生物專題研究簡報第 23 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 23 張投影片旁白">
+              <h3>卷鬚與組織</h3>
+              <p>植物卷鬚的螺旋與纖維分布，讓學生看見巨觀形態和微觀組織之間的關係。從前段、後段到逆向纏繞區，結構差異如何產生彈性，這些都能引導學生把形態學和力學放在一起思考。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="23">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-24" data-slide="24">
+          <div class="slide-meta"><span>Slide 24</span><span>24 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-24.jpg" data-label="第 24 張投影片" aria-label="放大第 24 張投影片">
+              <img src="assets/slides/slide-24.jpg" alt="麗山高中生物專題研究簡報第 24 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 24 張投影片旁白">
+              <h3>姑婆芋積水</h3>
+              <p>姑婆芋葉鞘基部的積水現象，表面上只是雨水停留，實際上牽涉葉脈排列、導水方向與微棲地形成。這個題目提醒學生，植物結構常常同時影響自身生理，也影響其他生物的生活空間。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="24">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-25" data-slide="25">
+          <div class="slide-meta"><span>Slide 25</span><span>25 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-25.jpg" data-label="第 25 張投影片" aria-label="放大第 25 張投影片">
+              <img src="assets/slides/slide-25.jpg" alt="麗山高中生物專題研究簡報第 25 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 25 張投影片旁白">
+              <h3>花色與授粉</h3>
+              <p>花朵顏色隨時間改變，可以被視為一種與授粉者溝通的訊號。學生若能把花粉成熟度、花色變化與量化圖表連接起來，就會理解生物訊息不是抽象概念，而是可以用顯微觀察與數據呈現的現象。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="25">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-26" data-slide="26">
+          <div class="slide-meta"><span>Slide 26</span><span>26 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-26.jpg" data-label="第 26 張投影片" aria-label="放大第 26 張投影片">
+              <img src="assets/slides/slide-26.jpg" alt="麗山高中生物專題研究簡報第 26 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 26 張投影片旁白">
+              <h3>磁動力藥物</h3>
+              <p>磁動力藥物研究把奈米材料、藥物接枝、細胞實驗與疾病治療串在一起。對高中生來說，這是很高階的題目，但只要架構清楚，學生仍能從製備、評估到模擬吸附，一步一步建立研究邏輯。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="26">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-27" data-slide="27">
+          <div class="slide-meta"><span>Slide 27</span><span>27 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-27.jpg" data-label="第 27 張投影片" aria-label="放大第 27 張投影片">
+              <img src="assets/slides/slide-27.jpg" alt="麗山高中生物專題研究簡報第 27 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 27 張投影片旁白">
+              <h3>磁性粒子設計</h3>
+              <p>這裡的重點在於讓磁性粒子具備水溶性，再接枝具抗發炎潛力的橙皮素。學生透過這個案例會看到，藥物設計不是單純找一個有效成分，而是要考慮運送、定位、濃度與副作用。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="27">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-28" data-slide="28">
+          <div class="slide-meta"><span>Slide 28</span><span>28 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-28.jpg" data-label="第 28 張投影片" aria-label="放大第 28 張投影片">
+              <img src="assets/slides/slide-28.jpg" alt="麗山高中生物專題研究簡報第 28 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 28 張投影片旁白">
+              <h3>肝癌細胞轉移</h3>
+              <p>肝癌細胞中動力蛋白抑制的研究，讓學生接觸細胞運輸、訊息傳遞與癌症轉移之間的關係。這類題目需要很強的文獻閱讀能力，也需要學生理解，細胞實驗的結果常常不是單一直線式的答案。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="28">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-29" data-slide="29">
+          <div class="slide-meta"><span>Slide 29</span><span>29 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-29.jpg" data-label="第 29 張投影片" aria-label="放大第 29 張投影片">
+              <img src="assets/slides/slide-29.jpg" alt="麗山高中生物專題研究簡報第 29 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 29 張投影片旁白">
+              <h3>藥物反應差異</h3>
+              <p>不同肝癌細胞株對藥物的反應不同，正好讓學生看見生物系統的異質性。研究中若出現不一致的結果，並不代表失敗，而是提醒我們要回頭檢查細胞特性、濃度、時間與作用路徑。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="29">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-30" data-slide="30">
+          <div class="slide-meta"><span>Slide 30</span><span>30 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-30.jpg" data-label="第 30 張投影片" aria-label="放大第 30 張投影片">
+              <img src="assets/slides/slide-30.jpg" alt="麗山高中生物專題研究簡報第 30 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 30 張投影片旁白">
+              <h3>跨域研究案例</h3>
+              <p>微生物燃料電池和視錯覺研究，分別把生物能源、Arduino 控制與認知科學放進專題課程。這些案例讓學生知道，生物研究可以從環境、能源到感覺系統展開，關鍵仍然是問題是否清楚、方法是否能支持結論。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="30">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-31" data-slide="31">
+          <div class="slide-meta"><span>Slide 31</span><span>31 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-31.jpg" data-label="第 31 張投影片" aria-label="放大第 31 張投影片">
+              <img src="assets/slides/slide-31.jpg" alt="麗山高中生物專題研究簡報第 31 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 31 張投影片旁白">
+              <h3>校園生態到科展</h3>
+              <p>從校園生態探索走到科學展覽，中間不是突然跳躍，而是一次次觀察、分類、記錄、討論與修正累積出來的成果。學生也在這個過程中學會，研究要能被別人檢視，才算真正完成。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="31">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-32" data-slide="32">
+          <div class="slide-meta"><span>Slide 32</span><span>32 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-32.jpg" data-label="第 32 張投影片" aria-label="放大第 32 張投影片">
+              <img src="assets/slides/slide-32.jpg" alt="麗山高中生物專題研究簡報第 32 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 32 張投影片旁白">
+              <h3>蝴蝶導覽</h3>
+              <p>校園蝴蝶導覽是一個很好的例子，它把物種調查轉化成可閱讀、可分享的知識成果。學生不只是認識蝴蝶，也在學習如何把生態資料整理成能服務校園與社群的資源。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="32">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-33" data-slide="33">
+          <div class="slide-meta"><span>Slide 33</span><span>33 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-33.jpg" data-label="第 33 張投影片" aria-label="放大第 33 張投影片">
+              <img src="assets/slides/slide-33.jpg" alt="麗山高中生物專題研究簡報第 33 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 33 張投影片旁白">
+              <h3>採集與建檔</h3>
+              <p>從觀察、採集、減緩活動力、拍攝到數位去背，這些步驟看起來瑣碎，其實都是科學資料品質的一部分。學生在這裡學到，好的圖鑑不是把照片放上去而已，而是每個環節都要有一致標準。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="33">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-34" data-slide="34">
+          <div class="slide-meta"><span>Slide 34</span><span>34 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-34.jpg" data-label="第 34 張投影片" aria-label="放大第 34 張投影片">
+              <img src="assets/slides/slide-34.jpg" alt="麗山高中生物專題研究簡報第 34 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 34 張投影片旁白">
+              <h3>蝴蝶資料分析</h3>
+              <p>當學生統計出不同科別與觀察頻率，就能進一步討論體型、色彩與出現機率的關係。這種分析讓物種調查不只是名錄，而能成為理解校園生態與觀察偏差的起點。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="34">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-35" data-slide="35">
+          <div class="slide-meta"><span>Slide 35</span><span>35 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-35.jpg" data-label="第 35 張投影片" aria-label="放大第 35 張投影片">
+              <img src="assets/slides/slide-35.jpg" alt="麗山高中生物專題研究簡報第 35 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 35 張投影片旁白">
+              <h3>校園蕨類</h3>
+              <p>蕨類調查讓學生進入更細緻的植物學世界。從葉脈、孢子囊群到種類建檔，學生必須練習耐心觀察，也要把微觀特徵轉成可辨識、可比較的資料。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="35">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-36" data-slide="36">
+          <div class="slide-meta"><span>Slide 36</span><span>36 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-36.jpg" data-label="第 36 張投影片" aria-label="放大第 36 張投影片">
+              <img src="assets/slides/slide-36.jpg" alt="麗山高中生物專題研究簡報第 36 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 36 張投影片旁白">
+              <h3>昆蟲調查</h3>
+              <p>昆蟲調查的挑戰在於種類多、形態差異大，資料整理也更複雜。學生在跨越分類群界線的過程中，會逐漸理解生物多樣性不是一句口號，而是一套需要方法支撐的調查工作。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="36">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-37" data-slide="37">
+          <div class="slide-meta"><span>Slide 37</span><span>37 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-37.jpg" data-label="第 37 張投影片" aria-label="放大第 37 張投影片">
+              <img src="assets/slides/slide-37.jpg" alt="麗山高中生物專題研究簡報第 37 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 37 張投影片旁白">
+              <h3>成果轉化</h3>
+              <p>研究成果如果能轉化為書籍、圖鑑或教育桌遊，就不只停留在比賽或報告。這些作品讓後來的學生可以接續使用，也讓校園生態知識有了傳承與推廣的形式。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="37">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-38" data-slide="38">
+          <div class="slide-meta"><span>Slide 38</span><span>38 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-38.jpg" data-label="第 38 張投影片" aria-label="放大第 38 張投影片">
+              <img src="assets/slides/slide-38.jpg" alt="麗山高中生物專題研究簡報第 38 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 38 張投影片旁白">
+              <h3>全校科學盛典</h3>
+              <p>專題發表對麗山來說，是全校性的科學活動。數以百計的研究同時被看見，學生、教師與來賓在同一個場域中交流，這種氛圍會讓學生感受到研究不只是個人作業，而是公共的學術對話。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="38">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-39" data-slide="39">
+          <div class="slide-meta"><span>Slide 39</span><span>39 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-39.jpg" data-label="第 39 張投影片" aria-label="放大第 39 張投影片">
+              <img src="assets/slides/slide-39.jpg" alt="麗山高中生物專題研究簡報第 39 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 39 張投影片旁白">
+              <h3>雙軌發表</h3>
+              <p>簡報口試強調邏輯、證據與答辯，海報展覽則強調交流、普及與現場互動。兩種形式訓練的是不同能力，也讓學生學會面對專業評審與一般觀眾時，表達方式要有所調整。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="39">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-40" data-slide="40">
+          <div class="slide-meta"><span>Slide 40</span><span>40 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-40.jpg" data-label="第 40 張投影片" aria-label="放大第 40 張投影片">
+              <img src="assets/slides/slide-40.jpg" alt="麗山高中生物專題研究簡報第 40 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 40 張投影片旁白">
+              <h3>口試中的科學論述</h3>
+              <p>一份好的口試簡報，不能只堆放實驗照片，而要用圖表呈現差異，用文獻與數據支持推論，再用結論把研究收束。學生在這裡練習的是，把自己的研究說成一個有證據、有邏輯的故事。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="40">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-41" data-slide="41">
+          <div class="slide-meta"><span>Slide 41</span><span>41 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-41.jpg" data-label="第 41 張投影片" aria-label="放大第 41 張投影片">
+              <img src="assets/slides/slide-41.jpg" alt="麗山高中生物專題研究簡報第 41 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 41 張投影片旁白">
+              <h3>公開答辯</h3>
+              <p>在海報前面對提問，是學生最接近真實學術研討會的時刻。他們要把數月的研究濃縮成清楚的說明，也要即時回應同儕、教師與評審的追問，這正是高階科學思維成形的地方。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="41">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-42" data-slide="42">
+          <div class="slide-meta"><span>Slide 42</span><span>42 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-42.jpg" data-label="第 42 張投影片" aria-label="放大第 42 張投影片">
+              <img src="assets/slides/slide-42.jpg" alt="麗山高中生物專題研究簡報第 42 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 42 張投影片旁白">
+              <h3>科學溝通</h3>
+              <p>科學不只在實驗室裡發生，也在交流中產生價值。學生一方面訓練邏輯推演與數據分析，一方面也要學會把複雜內容轉成別人聽得懂的語言，這是研究者很重要的基本功。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="42">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-43" data-slide="43">
+          <div class="slide-meta"><span>Slide 43</span><span>43 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-43.jpg" data-label="第 43 張投影片" aria-label="放大第 43 張投影片">
+              <img src="assets/slides/slide-43.jpg" alt="麗山高中生物專題研究簡報第 43 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 43 張投影片旁白">
+              <h3>走向世界舞台</h3>
+              <p>當校園研究逐漸成熟，學生就有機會把成果帶到更大的舞台。從校內發表到國內外競賽，真正重要的不是獎項本身，而是學生能不能在不同場域中接受檢驗並持續修正。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="43">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-44" data-slide="44">
+          <div class="slide-meta"><span>Slide 44</span><span>44 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-44.jpg" data-label="第 44 張投影片" aria-label="放大第 44 張投影片">
+              <img src="assets/slides/slide-44.jpg" alt="麗山高中生物專題研究簡報第 44 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 44 張投影片旁白">
+              <h3>國內科展</h3>
+              <p>國內科展是學生磨練研究能力的重要場域。從地方到全國，學生面對的是更嚴格的審查與更密集的提問；能在這裡累積經驗，代表平日的研究訓練已經逐步轉化成實戰能力。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="44">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-45" data-slide="45">
+          <div class="slide-meta"><span>Slide 45</span><span>45 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-45.jpg" data-label="第 45 張投影片" aria-label="放大第 45 張投影片">
+              <img src="assets/slides/slide-45.jpg" alt="麗山高中生物專題研究簡報第 45 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 45 張投影片旁白">
+              <h3>台灣國際科展</h3>
+              <p>台灣國際科展不只是比賽，也是一個讓學生接軌國際科學社群的跳板。全英文發表、跨校交流與高強度答辯，會迫使學生把研究脈絡、方法與意義整理得更精準。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="45">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-46" data-slide="46">
+          <div class="slide-meta"><span>Slide 46</span><span>46 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-46.jpg" data-label="第 46 張投影片" aria-label="放大第 46 張投影片">
+              <img src="assets/slides/slide-46.jpg" alt="麗山高中生物專題研究簡報第 46 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 46 張投影片旁白">
+              <h3>國外競賽</h3>
+              <p>當學生代表台灣走到國際展場，他們面對的不只是語言挑戰，還有來自全球同齡研究者的比較。這樣的經驗會讓學生很快看見自己的優勢與不足，也更理解科學研究需要長期累積。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="46">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-47" data-slide="47">
+          <div class="slide-meta"><span>Slide 47</span><span>47 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-47.jpg" data-label="第 47 張投影片" aria-label="放大第 47 張投影片">
+              <img src="assets/slides/slide-47.jpg" alt="麗山高中生物專題研究簡報第 47 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 47 張投影片旁白">
+              <h3>SKYSEF</h3>
+              <p>日本靜岡的青年科學工程論壇，提供的是跨國專題發表與工作坊經驗。學生在這裡不只展示成果，也和不同文化背景的同學共同討論，科學因此成為建立國際友誼與理解的媒介。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="47">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-48" data-slide="48">
+          <div class="slide-meta"><span>Slide 48</span><span>48 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-48.jpg" data-label="第 48 張投影片" aria-label="放大第 48 張投影片">
+              <img src="assets/slides/slide-48.jpg" alt="麗山高中生物專題研究簡報第 48 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 48 張投影片旁白">
+              <h3>日本教育旅行</h3>
+              <p>日本教育旅行把學術競賽、校際交流與文化巡禮整合在一起。學生在科學博物館、學校課堂、城市空間與專題發表中來回切換，會更具體感受到學習不是只發生在教室裡。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="48">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-49" data-slide="49">
+          <div class="slide-meta"><span>Slide 49</span><span>49 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-49.jpg" data-label="第 49 張投影片" aria-label="放大第 49 張投影片">
+              <img src="assets/slides/slide-49.jpg" alt="麗山高中生物專題研究簡報第 49 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 49 張投影片旁白">
+              <h3>實戰交流情境</h3>
+              <p>連續三年的交流經驗，涵蓋海報發表、口頭簡報與跨國分組實作。這些情境都要求學生把研究內容講清楚，也要在陌生環境中合作解題，對自信與溝通能力都是很直接的訓練。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="49">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-50" data-slide="50">
+          <div class="slide-meta"><span>Slide 50</span><span>50 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-50.jpg" data-label="第 50 張投影片" aria-label="放大第 50 張投影片">
+              <img src="assets/slides/slide-50.jpg" alt="麗山高中生物專題研究簡報第 50 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 50 張投影片旁白">
+              <h3>關東地區大會師</h3>
+              <p>大型教育旅行最重要的收穫，是讓學生在真實的國際會議氛圍中學習。當跨校團隊一起準備、發表與交流，學生會知道自己不是單獨完成一份作品，而是在代表學校與同儕共同展現成果。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="50">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-51" data-slide="51">
+          <div class="slide-meta"><span>Slide 51</span><span>51 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-51.jpg" data-label="第 51 張投影片" aria-label="放大第 51 張投影片">
+              <img src="assets/slides/slide-51.jpg" alt="麗山高中生物專題研究簡報第 51 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 51 張投影片旁白">
+              <h3>筑波 Science Edge</h3>
+              <p>筑波 Science Edge 是很適合高中生挑戰的國際科學舞台。兩天密集的論文發表與會議交流，讓學生把平日的研究訓練放到國際場域中檢驗，也看見世界各地高中生的創意與實力。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="51">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-52" data-slide="52">
+          <div class="slide-meta"><span>Slide 52</span><span>52 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-52.jpg" data-label="第 52 張投影片" aria-label="放大第 52 張投影片">
+              <img src="assets/slides/slide-52.jpg" alt="麗山高中生物專題研究簡報第 52 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 52 張投影片旁白">
+              <h3>大型會場發表</h3>
+              <p>在大型階梯教室或衛星發表會場報告，對學生來說是語言、心理與學術表達的三重挑戰。能夠面對評審與學者從容說明自己的生物專題，背後其實是一次又一次練習與修正累積而來。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="52">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-53" data-slide="53">
+          <div class="slide-meta"><span>Slide 53</span><span>53 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-53.jpg" data-label="第 53 張投影片" aria-label="放大第 53 張投影片">
+              <img src="assets/slides/slide-53.jpg" alt="麗山高中生物專題研究簡報第 53 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 53 張投影片旁白">
+              <h3>三年成果軌跡</h3>
+              <p>從 2024 到 2026，參與組數、入圍成果與獲獎表現都逐年累積。這些數字背後代表的不是短期衝刺，而是課程、教師指導、學生投入與國際交流經驗共同形成的穩定系統。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="53">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-54" data-slide="54">
+          <div class="slide-meta"><span>Slide 54</span><span>54 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-54.jpg" data-label="第 54 張投影片" aria-label="放大第 54 張投影片">
+              <img src="assets/slides/slide-54.jpg" alt="麗山高中生物專題研究簡報第 54 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 54 張投影片旁白">
+              <h3>國際獎項</h3>
+              <p>國際獎項當然值得肯定，但我們更在意的是獎項之前的過程。每一次實驗修正、每一次英文排練、每一次被提問後重新整理論述，才是學生真正帶得走的能力。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="54">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-55" data-slide="55">
+          <div class="slide-meta"><span>Slide 55</span><span>55 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-55.jpg" data-label="第 55 張投影片" aria-label="放大第 55 張投影片">
+              <img src="assets/slides/slide-55.jpg" alt="麗山高中生物專題研究簡報第 55 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 55 張投影片旁白">
+              <h3>研究能力淬鍊</h3>
+              <p>專題研究的心法，是讓學生在選題、實驗、數據、發表與競賽中反覆淬鍊。當學生走完這段歷程，他們得到的不只是作品，而是一種面對未知問題時能夠穩定前進的方法。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="55">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-56" data-slide="56">
+          <div class="slide-meta"><span>Slide 56</span><span>56 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-56.jpg" data-label="第 56 張投影片" aria-label="放大第 56 張投影片">
+              <img src="assets/slides/slide-56.jpg" alt="麗山高中生物專題研究簡報第 56 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 56 張投影片旁白">
+              <h3>科展與升學成果</h3>
+              <p>科學競賽與專題研究，確實會提升學生在特殊選才、推薦保送與大學申請中的競爭力。不過更重要的是，學生能用自己的研究歷程證明，他們已經具備持續學習與深入探究的能力。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="56">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="slide-card" id="slide-57" data-slide="57">
+          <div class="slide-meta"><span>Slide 57</span><span>57 / 57</span></div>
+          <div class="slide-content">
+            <button class="slide-open" type="button" data-src="assets/slides/slide-57.jpg" data-label="第 57 張投影片" aria-label="放大第 57 張投影片">
+              <img src="assets/slides/slide-57.jpg" alt="麗山高中生物專題研究簡報第 57 張投影片" loading="lazy" decoding="async">
+            </button>
+            <article class="narration-panel" aria-label="第 57 張投影片旁白">
+              <h3>傳承與展望</h3>
+              <p>歷屆學生能進入生科、材料、化學與醫學相關領域，靠的不是單一比賽，而是長期穩定的研究訓練與學長姐成果的傳承。對我們而言，生物專題真正的價值，是幫學生找到可以往前走的科學道路。</p>
+              <div class="narration-actions">
+                <button class="narration-btn" type="button" data-speak-slide="57">朗讀這頁</button>
+              </div>
+            </article>
+          </div>
+        </section>
       </div>
     </main>
 
@@ -880,6 +1481,7 @@
       <button class="presentation-btn" type="button" id="prevSlide">上一頁</button>
       <div class="presentation-status" id="presentationStatus">1 / 57</div>
       <button class="presentation-btn" type="button" id="nextSlide">下一頁</button>
+      <button class="presentation-btn" type="button" id="fsSpeak">朗讀</button>
       <button class="presentation-btn presentation-close" type="button" id="closePresentation" aria-label="結束全螢幕播放">×</button>
     </div>
   </div>
@@ -891,12 +1493,14 @@
   </div>
 
   <script>
+    const NARRATIONS = {"1": {"title": "開場", "paras": ["我們從麗山的校本課程談起，不只是介紹一門課，而是回到學生怎麼從生活中的觀察，慢慢走向真正能提出問題、設計方法、累積證據的研究歷程。"]}, "2": {"title": "校園與環境", "paras": ["從空中看麗山，會發現學校不是孤立在都市裡的一棟建築，而是和內湖山系、社區環境、校園綠地緊密連在一起。這樣的地理位置，讓學生很自然就能把課堂知識帶到真實環境中驗證。"]}, "3": {"title": "金面山與生態資源", "paras": ["校園旁邊就是金面山保護區，對生物課程來說，這是一個很難得的條件。學生不需要等到遠征式的戶外教學，日常上課就能接觸多樣的植物、昆蟲與棲地，研究題目也常常從這些現場經驗長出來。"]}, "4": {"title": "校園生物研究", "paras": ["我們希望學生理解，科學研究不一定從昂貴儀器開始，也可以從身邊一片葉子、一顆種子、一隻昆蟲開始。重點是能不能把好奇心轉成可觀察、可測量、可討論的問題。"]}, "5": {"title": "教學空間", "paras": ["生物專科教室與實驗室，扮演的是學生研究基地的角色。高一、高二跑班上課，讓不同班級的學生在共同空間中累積基礎；到了專題研究，實驗室就成為討論、試作、失敗後再修正的地方。"]}, "6": {"title": "兩年課程架構", "paras": ["整個課程不是把學生直接丟進研究，而是用兩年的時間逐步搭鷹架。高一先探索領域與建立方法，高二再進入完整研究與公開發表；這樣的安排，讓全體學生都有機會經歷一段完整的科學探究歷程。"]}, "7": {"title": "領域探索", "paras": ["高一的領域探索，重點在於打開學生的觀察視野。校園生物仿生科技這類主題，能讓學生發現自然構造不是只是課本名詞，而是可以被分析、模仿，甚至轉化成設計靈感的材料。"]}, "8": {"title": "鬼針草種子", "paras": ["鬼針草種子為什麼能附著在衣物或動物身上，這個看似日常的小問題，其實很適合訓練學生使用微距鏡頭觀察幾何結構。當學生看見倒鉤、角度與接觸面的關係，抽象的功能就變成可以被證明的現象。"]}, "9": {"title": "蓮葉效應", "paras": ["葉片表面的水滴形狀，提供了學生理解表面張力與疏水性的入口。透過量測接觸角，學生會發現「看起來會不會沾水」可以被轉化成數據，也能進一步比較不同植物的表面特性。"]}, "10": {"title": "荷重測試", "paras": ["仿生研究最有意思的地方，是它會逼學生把觀察推進到測試。當種子、葉片或構造被拿來做荷重與功能分析時，學生開始學會用實驗去回答「這個構造到底有沒有用」。"]}, "11": {"title": "形態與功能", "paras": ["這一類課程常常會遇到圖像很多、資料很碎的情況，因此教師要引導學生抓住主軸：自然界的形態不是裝飾，而是長期適應後留下的功能線索。學生只要能看出這一點，研究就有了方向。"]}, "12": {"title": "田野實察", "paras": ["走進保護區後，山林就成為最生動的戶外教室。學生在現場看到濕度、光照、地形與物種分布的關係，會比只在教室裡聽講更容易體認，生物學其實是一門很重視情境的科學。"]}, "13": {"title": "戶外觀察", "paras": ["田野學習需要的是慢下來的能力。學生要練習辨認、記錄、比較，也要學會尊重環境與生命；這些看似基本的習慣，正是日後能不能做好研究的基礎。"]}, "14": {"title": "生物材料與仿生", "paras": ["從穗花棋盤腳到蚯蚓移動，學生看到的是生物形態與工程應用之間的連結。這種跨領域思考，能讓學生理解生物專題不只是生物知識的延伸，也可以和設計、機械、材料與資訊產生對話。"]}, "15": {"title": "仿生方案報告", "paras": ["最後的方案報告，是把觀察、資料、設計與表達整合起來。學生不只是展示一個作品，而是在練習把自己的推論說清楚，讓別人理解這個構想從哪裡來、為什麼值得嘗試。"]}, "16": {"title": "專題主軸", "paras": ["進入生物專題後，我們期待學生從探索未知開始，逐步走向更接近學術研究的歷程。這中間包含初探、研究、發表與進階挑戰，每一段都在培養不同層次的能力。"]}, "17": {"title": "校本課程架構", "paras": ["麗山的專題研究可貴之處，在於它不是少數學生的社團活動，而是全體學生必修的校本課程。固定時段、完整學分與公開發表機制，讓研究不只是興趣，而成為學校共同重視的學習經驗。"]}, "18": {"title": "學術研究型專題", "paras": ["生物專題雖然以生命科學為核心，但實作時往往會結合數學、物理、化學與資訊。學生從自然觀察出發，再把好奇心轉成假說與實驗設計，這就是從生活經驗走向學術研究的關鍵一步。"]}, "19": {"title": "和尚蟹行為", "paras": ["和尚蟹下鑽旋轉挖洞的研究，讓學生把濕地觀察、形態量測與行為分析結合起來。這樣的題目很適合訓練學生理解，動物的行為並不是只用描述就結束，還可以用比例、軌跡與力學概念加以分析。"]}, "20": {"title": "蝌蚪眼睛位置與視覺", "paras": ["蝌蚪是生活在水中的青蛙幼體，眼睛位置與視覺變化很適合作為發育生物學的研究題目。學生透過影像量測，觀察雙眼間距、頭部型態與水中生活方式的關聯，進一步理解幼體到成體過程中形態改變背後的適應意義。"]}, "21": {"title": "馬陸捲曲幾何", "paras": ["馬陸受到驚嚇時會捲曲成規律的螺旋，這個現象把生物行為和數學模型連在一起。學生透過影像標定取出座標點，會發現一個看似可愛的防禦姿態，其實可以成為嚴謹建模的材料。"]}, "22": {"title": "數學建模", "paras": ["當學生開始比較阿基米德螺線、對數螺線或其他模型時，研究就不再停留在「像不像」。他們必須用資料去判斷哪一個模型更能解釋現象，這正是科學推論最重要的訓練。"]}, "23": {"title": "卷鬚與組織", "paras": ["植物卷鬚的螺旋與纖維分布，讓學生看見巨觀形態和微觀組織之間的關係。從前段、後段到逆向纏繞區，結構差異如何產生彈性，這些都能引導學生把形態學和力學放在一起思考。"]}, "24": {"title": "姑婆芋積水", "paras": ["姑婆芋葉鞘基部的積水現象，表面上只是雨水停留，實際上牽涉葉脈排列、導水方向與微棲地形成。這個題目提醒學生，植物結構常常同時影響自身生理，也影響其他生物的生活空間。"]}, "25": {"title": "花色與授粉", "paras": ["花朵顏色隨時間改變，可以被視為一種與授粉者溝通的訊號。學生若能把花粉成熟度、花色變化與量化圖表連接起來，就會理解生物訊息不是抽象概念，而是可以用顯微觀察與數據呈現的現象。"]}, "26": {"title": "磁動力藥物", "paras": ["磁動力藥物研究把奈米材料、藥物接枝、細胞實驗與疾病治療串在一起。對高中生來說，這是很高階的題目，但只要架構清楚，學生仍能從製備、評估到模擬吸附，一步一步建立研究邏輯。"]}, "27": {"title": "磁性粒子設計", "paras": ["這裡的重點在於讓磁性粒子具備水溶性，再接枝具抗發炎潛力的橙皮素。學生透過這個案例會看到，藥物設計不是單純找一個有效成分，而是要考慮運送、定位、濃度與副作用。"]}, "28": {"title": "肝癌細胞轉移", "paras": ["肝癌細胞中動力蛋白抑制的研究，讓學生接觸細胞運輸、訊息傳遞與癌症轉移之間的關係。這類題目需要很強的文獻閱讀能力，也需要學生理解，細胞實驗的結果常常不是單一直線式的答案。"]}, "29": {"title": "藥物反應差異", "paras": ["不同肝癌細胞株對藥物的反應不同，正好讓學生看見生物系統的異質性。研究中若出現不一致的結果，並不代表失敗，而是提醒我們要回頭檢查細胞特性、濃度、時間與作用路徑。"]}, "30": {"title": "跨域研究案例", "paras": ["微生物燃料電池和視錯覺研究，分別把生物能源、Arduino 控制與認知科學放進專題課程。這些案例讓學生知道，生物研究可以從環境、能源到感覺系統展開，關鍵仍然是問題是否清楚、方法是否能支持結論。"]}, "31": {"title": "校園生態到科展", "paras": ["從校園生態探索走到科學展覽，中間不是突然跳躍，而是一次次觀察、分類、記錄、討論與修正累積出來的成果。學生也在這個過程中學會，研究要能被別人檢視，才算真正完成。"]}, "32": {"title": "蝴蝶導覽", "paras": ["校園蝴蝶導覽是一個很好的例子，它把物種調查轉化成可閱讀、可分享的知識成果。學生不只是認識蝴蝶，也在學習如何把生態資料整理成能服務校園與社群的資源。"]}, "33": {"title": "採集與建檔", "paras": ["從觀察、採集、減緩活動力、拍攝到數位去背，這些步驟看起來瑣碎，其實都是科學資料品質的一部分。學生在這裡學到，好的圖鑑不是把照片放上去而已，而是每個環節都要有一致標準。"]}, "34": {"title": "蝴蝶資料分析", "paras": ["當學生統計出不同科別與觀察頻率，就能進一步討論體型、色彩與出現機率的關係。這種分析讓物種調查不只是名錄，而能成為理解校園生態與觀察偏差的起點。"]}, "35": {"title": "校園蕨類", "paras": ["蕨類調查讓學生進入更細緻的植物學世界。從葉脈、孢子囊群到種類建檔，學生必須練習耐心觀察，也要把微觀特徵轉成可辨識、可比較的資料。"]}, "36": {"title": "昆蟲調查", "paras": ["昆蟲調查的挑戰在於種類多、形態差異大，資料整理也更複雜。學生在跨越分類群界線的過程中，會逐漸理解生物多樣性不是一句口號，而是一套需要方法支撐的調查工作。"]}, "37": {"title": "成果轉化", "paras": ["研究成果如果能轉化為書籍、圖鑑或教育桌遊，就不只停留在比賽或報告。這些作品讓後來的學生可以接續使用，也讓校園生態知識有了傳承與推廣的形式。"]}, "38": {"title": "全校科學盛典", "paras": ["專題發表對麗山來說，是全校性的科學活動。數以百計的研究同時被看見，學生、教師與來賓在同一個場域中交流，這種氛圍會讓學生感受到研究不只是個人作業，而是公共的學術對話。"]}, "39": {"title": "雙軌發表", "paras": ["簡報口試強調邏輯、證據與答辯，海報展覽則強調交流、普及與現場互動。兩種形式訓練的是不同能力，也讓學生學會面對專業評審與一般觀眾時，表達方式要有所調整。"]}, "40": {"title": "口試中的科學論述", "paras": ["一份好的口試簡報，不能只堆放實驗照片，而要用圖表呈現差異，用文獻與數據支持推論，再用結論把研究收束。學生在這裡練習的是，把自己的研究說成一個有證據、有邏輯的故事。"]}, "41": {"title": "公開答辯", "paras": ["在海報前面對提問，是學生最接近真實學術研討會的時刻。他們要把數月的研究濃縮成清楚的說明，也要即時回應同儕、教師與評審的追問，這正是高階科學思維成形的地方。"]}, "42": {"title": "科學溝通", "paras": ["科學不只在實驗室裡發生，也在交流中產生價值。學生一方面訓練邏輯推演與數據分析，一方面也要學會把複雜內容轉成別人聽得懂的語言，這是研究者很重要的基本功。"]}, "43": {"title": "走向世界舞台", "paras": ["當校園研究逐漸成熟，學生就有機會把成果帶到更大的舞台。從校內發表到國內外競賽，真正重要的不是獎項本身，而是學生能不能在不同場域中接受檢驗並持續修正。"]}, "44": {"title": "國內科展", "paras": ["國內科展是學生磨練研究能力的重要場域。從地方到全國，學生面對的是更嚴格的審查與更密集的提問；能在這裡累積經驗，代表平日的研究訓練已經逐步轉化成實戰能力。"]}, "45": {"title": "台灣國際科展", "paras": ["台灣國際科展不只是比賽，也是一個讓學生接軌國際科學社群的跳板。全英文發表、跨校交流與高強度答辯，會迫使學生把研究脈絡、方法與意義整理得更精準。"]}, "46": {"title": "國外競賽", "paras": ["當學生代表台灣走到國際展場，他們面對的不只是語言挑戰，還有來自全球同齡研究者的比較。這樣的經驗會讓學生很快看見自己的優勢與不足，也更理解科學研究需要長期累積。"]}, "47": {"title": "SKYSEF", "paras": ["日本靜岡的青年科學工程論壇，提供的是跨國專題發表與工作坊經驗。學生在這裡不只展示成果，也和不同文化背景的同學共同討論，科學因此成為建立國際友誼與理解的媒介。"]}, "48": {"title": "日本教育旅行", "paras": ["日本教育旅行把學術競賽、校際交流與文化巡禮整合在一起。學生在科學博物館、學校課堂、城市空間與專題發表中來回切換，會更具體感受到學習不是只發生在教室裡。"]}, "49": {"title": "實戰交流情境", "paras": ["連續三年的交流經驗，涵蓋海報發表、口頭簡報與跨國分組實作。這些情境都要求學生把研究內容講清楚，也要在陌生環境中合作解題，對自信與溝通能力都是很直接的訓練。"]}, "50": {"title": "關東地區大會師", "paras": ["大型教育旅行最重要的收穫，是讓學生在真實的國際會議氛圍中學習。當跨校團隊一起準備、發表與交流，學生會知道自己不是單獨完成一份作品，而是在代表學校與同儕共同展現成果。"]}, "51": {"title": "筑波 Science Edge", "paras": ["筑波 Science Edge 是很適合高中生挑戰的國際科學舞台。兩天密集的論文發表與會議交流，讓學生把平日的研究訓練放到國際場域中檢驗，也看見世界各地高中生的創意與實力。"]}, "52": {"title": "大型會場發表", "paras": ["在大型階梯教室或衛星發表會場報告，對學生來說是語言、心理與學術表達的三重挑戰。能夠面對評審與學者從容說明自己的生物專題，背後其實是一次又一次練習與修正累積而來。"]}, "53": {"title": "三年成果軌跡", "paras": ["從 2024 到 2026，參與組數、入圍成果與獲獎表現都逐年累積。這些數字背後代表的不是短期衝刺，而是課程、教師指導、學生投入與國際交流經驗共同形成的穩定系統。"]}, "54": {"title": "國際獎項", "paras": ["國際獎項當然值得肯定，但我們更在意的是獎項之前的過程。每一次實驗修正、每一次英文排練、每一次被提問後重新整理論述，才是學生真正帶得走的能力。"]}, "55": {"title": "研究能力淬鍊", "paras": ["專題研究的心法，是讓學生在選題、實驗、數據、發表與競賽中反覆淬鍊。當學生走完這段歷程，他們得到的不只是作品，而是一種面對未知問題時能夠穩定前進的方法。"]}, "56": {"title": "科展與升學成果", "paras": ["科學競賽與專題研究，確實會提升學生在特殊選才、推薦保送與大學申請中的競爭力。不過更重要的是，學生能用自己的研究歷程證明，他們已經具備持續學習與深入探究的能力。"]}, "57": {"title": "傳承與展望", "paras": ["歷屆學生能進入生科、材料、化學與醫學相關領域，靠的不是單一比賽，而是長期穩定的研究訓練與學長姐成果的傳承。對我們而言，生物專題真正的價值，是幫學生找到可以往前走的科學道路。"]}};
     const lightbox = document.querySelector('#lightbox');
     const lightboxImg = lightbox.querySelector('img');
     const caption = lightbox.querySelector('.lightbox-caption');
     const closeBtn = lightbox.querySelector('.lightbox-close');
     let currentButton = null;
     const slideButtons = [...document.querySelectorAll('.slide-open')];
+    const slideCards = [...document.querySelectorAll('.slide-card')];
     const presentation = document.querySelector('#presentation');
     const presentationImg = presentation.querySelector('img');
     const presentationStatus = document.querySelector('#presentationStatus');
@@ -904,7 +1508,19 @@
     const prevSlideBtn = document.querySelector('#prevSlide');
     const nextSlideBtn = document.querySelector('#nextSlide');
     const closePresentationBtn = document.querySelector('#closePresentation');
+    const speakCurrentBtn = document.querySelector('#speakCurrent');
+    const autoNarrateBtn = document.querySelector('#autoNarrate');
+    const fsSpeakBtn = document.querySelector('#fsSpeak');
+    const voiceSelect = document.querySelector('#voiceSelect');
+    const rateInput = document.querySelector('#rateInput');
+    const pitchInput = document.querySelector('#pitchInput');
+    const waitForSpeech = document.querySelector('#waitForSpeech');
+    const autoSeconds = document.querySelector('#autoSeconds');
+    const synth = window.speechSynthesis;
     let presentationIndex = 0;
+    let speakGeneration = 0;
+    let autoTimer = null;
+    let autoPlaying = false;
 
     function openLightbox(button) {
       currentButton = button;
@@ -922,19 +1538,20 @@
     }
 
     function getCurrentSlideIndex() {
-      const cards = [...document.querySelectorAll('.slide-card')];
       const midpoint = window.scrollY + window.innerHeight / 2;
-      const current = cards.reduce((best, card, index) => {
+      const current = slideCards.reduce((best, card, index) => {
         const rect = card.getBoundingClientRect();
         const center = window.scrollY + rect.top + rect.height / 2;
-        return Math.abs(center - midpoint) < Math.abs(best.center - midpoint)
-          ? { index, center }
-          : best;
+        return Math.abs(center - midpoint) < Math.abs(best.center - midpoint) ? { index, center } : best;
       }, { index: 0, center: Infinity });
       return current.index;
     }
 
-    function updatePresentation(index) {
+    function scrollToSlide(index) {
+      slideCards[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updatePresentation(index, shouldSpeak = false) {
       presentationIndex = Math.max(0, Math.min(slideButtons.length - 1, index));
       const slide = slideButtons[presentationIndex];
       presentationImg.src = slide.dataset.src;
@@ -942,6 +1559,129 @@
       presentationStatus.textContent = `${presentationIndex + 1} / ${slideButtons.length}`;
       prevSlideBtn.disabled = presentationIndex === 0;
       nextSlideBtn.disabled = presentationIndex === slideButtons.length - 1;
+      if (shouldSpeak) speakSlide(presentationIndex, { continueAuto: autoPlaying && waitForSpeech.checked });
+    }
+
+    function selectedVoice() {
+      if (!synth) return null;
+      const voices = synth.getVoices();
+      return voices.find((voice) => voice.name === voiceSelect.value) || voices.find((voice) => /zh|中文|國語|台灣|臺灣/i.test(`${voice.lang} ${voice.name}`)) || voices[0] || null;
+    }
+
+    function buildVoiceList() {
+      if (!synth) {
+        voiceSelect.innerHTML = '<option>此瀏覽器不支援朗讀</option>';
+        voiceSelect.disabled = true;
+        speakCurrentBtn.disabled = true;
+        autoNarrateBtn.disabled = true;
+        fsSpeakBtn.disabled = true;
+        return;
+      }
+      const voices = synth.getVoices();
+      const preferred = voices.filter((voice) => /Google.*(國語|中文|Chinese|Taiwan)|zh-TW|zh_Hant|HanT|臺灣|台灣/i.test(`${voice.name} ${voice.lang}`));
+      const list = preferred.length ? preferred : voices.filter((voice) => /zh|中文|Chinese|國語|臺灣|台灣/i.test(`${voice.name} ${voice.lang}`));
+      const usable = list.length ? list : voices;
+      voiceSelect.innerHTML = usable.map((voice) => `<option value="${voice.name}">${voice.name} ${voice.lang ? `(${voice.lang})` : ''}</option>`).join('');
+    }
+
+    function narrationText(index) {
+      const item = NARRATIONS[index + 1];
+      return item ? item.paras.join(' ') : '';
+    }
+
+    function splitSentences(text) {
+      return text.replace(/\s+/g, ' ').split(/(?<=[。！？!?；;])\s*/).map((part) => part.trim()).filter(Boolean);
+    }
+
+    function setSpeakingState(isSpeaking) {
+      speakCurrentBtn.classList.toggle('is-speaking', isSpeaking);
+      fsSpeakBtn.classList.toggle('is-speaking', isSpeaking);
+      document.querySelectorAll('.narration-btn').forEach((btn) => btn.classList.toggle('is-speaking', isSpeaking));
+    }
+
+    function stopSpeech() {
+      speakGeneration += 1;
+      setSpeakingState(false);
+      if (synth) synth.cancel();
+    }
+
+    function speakSlide(index, options = {}) {
+      if (!synth) return Promise.resolve();
+      stopSpeech();
+      const text = narrationText(index);
+      if (!text) return Promise.resolve();
+      const generation = speakGeneration;
+      const sentences = splitSentences(text);
+      const voice = selectedVoice();
+      const rate = Number(rateInput.value) || 0.95;
+      const pitch = Number(pitchInput.value) || 1;
+      setSpeakingState(true);
+      return new Promise((resolve) => {
+        let cursor = 0;
+        const done = () => {
+          if (generation !== speakGeneration) return resolve();
+          setSpeakingState(false);
+          resolve();
+          if (options.continueAuto) advanceAutoAfterSpeech();
+        };
+        const speakNext = () => {
+          if (generation !== speakGeneration) return resolve();
+          if (cursor >= sentences.length) return done();
+          const utterance = new SpeechSynthesisUtterance(sentences[cursor]);
+          utterance.lang = 'zh-TW';
+          utterance.rate = rate;
+          utterance.pitch = pitch;
+          if (voice) utterance.voice = voice;
+          utterance.onend = () => {
+            cursor += 1;
+            window.setTimeout(speakNext, 160);
+          };
+          utterance.onerror = done;
+          synth.speak(utterance);
+        };
+        speakNext();
+      });
+    }
+
+    function autoIntervalMs() {
+      return Math.max(3, Number(autoSeconds.value || 10)) * 1000;
+    }
+
+    function advanceAutoAfterSpeech() {
+      if (!autoPlaying) return;
+      if (presentation.classList.contains('is-open')) {
+        if (presentationIndex >= slideButtons.length - 1) return stopAutoNarration();
+        updatePresentation(presentationIndex + 1, true);
+        return;
+      }
+      const current = getCurrentSlideIndex();
+      if (current >= slideCards.length - 1) return stopAutoNarration();
+      scrollToSlide(current + 1);
+      window.setTimeout(() => speakSlide(current + 1, { continueAuto: true }), 450);
+    }
+
+    function startAutoNarration() {
+      autoPlaying = true;
+      autoNarrateBtn.textContent = '停止自動';
+      autoNarrateBtn.classList.add('is-speaking');
+      if (waitForSpeech.checked) {
+        const index = presentation.classList.contains('is-open') ? presentationIndex : getCurrentSlideIndex();
+        speakSlide(index, { continueAuto: true });
+      } else {
+        autoTimer = window.setInterval(() => {
+          if (presentation.classList.contains('is-open')) updatePresentation(presentationIndex + 1);
+          else scrollToSlide(Math.min(slideCards.length - 1, getCurrentSlideIndex() + 1));
+        }, autoIntervalMs());
+      }
+    }
+
+    function stopAutoNarration() {
+      autoPlaying = false;
+      autoNarrateBtn.textContent = '自動朗讀';
+      autoNarrateBtn.classList.remove('is-speaking');
+      if (autoTimer) window.clearInterval(autoTimer);
+      autoTimer = null;
+      stopSpeech();
     }
 
     async function openPresentation(index = getCurrentSlideIndex()) {
@@ -960,6 +1700,7 @@
     }
 
     function closePresentation() {
+      stopAutoNarration();
       presentation.classList.remove('is-open');
       document.body.classList.remove('is-presenting');
       presentationImg.src = '';
@@ -973,6 +1714,14 @@
       button.addEventListener('click', () => openLightbox(button));
     });
 
+    document.querySelectorAll('[data-speak-slide]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.speakSlide) - 1;
+        scrollToSlide(index);
+        speakSlide(index);
+      });
+    });
+
     closeBtn.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', (event) => {
       if (event.target === lightbox) closeLightbox();
@@ -982,41 +1731,47 @@
       if (!presentation.classList.contains('is-open')) return;
       if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
         event.preventDefault();
-        updatePresentation(presentationIndex - 1);
+        updatePresentation(presentationIndex - 1, autoPlaying && waitForSpeech.checked);
       }
       if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') {
         event.preventDefault();
-        updatePresentation(presentationIndex + 1);
+        updatePresentation(presentationIndex + 1, autoPlaying && waitForSpeech.checked);
       }
       if (event.key === 'Home') {
         event.preventDefault();
-        updatePresentation(0);
+        updatePresentation(0, autoPlaying && waitForSpeech.checked);
       }
       if (event.key === 'End') {
         event.preventDefault();
-        updatePresentation(slideButtons.length - 1);
+        updatePresentation(slideButtons.length - 1, autoPlaying && waitForSpeech.checked);
       }
       if (event.key === 'Escape') closePresentation();
     });
 
     startPresentationBtn.addEventListener('click', () => openPresentation());
-    prevSlideBtn.addEventListener('click', () => updatePresentation(presentationIndex - 1));
-    nextSlideBtn.addEventListener('click', () => updatePresentation(presentationIndex + 1));
+    speakCurrentBtn.addEventListener('click', () => speakSlide(getCurrentSlideIndex()));
+    fsSpeakBtn.addEventListener('click', () => speakSlide(presentationIndex));
+    autoNarrateBtn.addEventListener('click', () => autoPlaying ? stopAutoNarration() : startAutoNarration());
+    prevSlideBtn.addEventListener('click', () => updatePresentation(presentationIndex - 1, autoPlaying && waitForSpeech.checked));
+    nextSlideBtn.addEventListener('click', () => updatePresentation(presentationIndex + 1, autoPlaying && waitForSpeech.checked));
     closePresentationBtn.addEventListener('click', closePresentation);
     document.addEventListener('fullscreenchange', () => {
       if (!document.fullscreenElement && presentation.classList.contains('is-open')) {
         presentation.classList.remove('is-open');
         document.body.classList.remove('is-presenting');
         presentationImg.src = '';
+        stopAutoNarration();
       }
     });
 
     document.querySelector('#expandAll').addEventListener('click', () => {
-      const cards = [...document.querySelectorAll('.slide-card')];
-      const current = cards[getCurrentSlideIndex()];
+      const current = slideCards[getCurrentSlideIndex()];
       const button = current.querySelector('.slide-open');
       openLightbox(button);
     });
+
+    buildVoiceList();
+    if (synth) synth.onvoiceschanged = buildVoiceList;
   </script>
 </body>
 </html>
